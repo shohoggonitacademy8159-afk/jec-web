@@ -218,7 +218,7 @@ function add(){
 </script>
 <script>var _ol=login,_h=home,_ch=chaps;</script>
 <style>#nv{overflow-x:auto}#nv button{flex:none;font-size:13px;padding:10px 12px}</style>
-<script>var DB=null,US=null,AS=null,ME="",ADM=false,SH={questions:[],tests:[],courses:[],pdfs:[],props:[],notes:[],cur:[],cfg:{}},ACT={};
+<script>var DB=null,US=null,AS=null,ME="",ADM=false,SH={questions:[],tests:[],courses:[],pdfs:[],props:[],notes:[],cur:[],cfg:{},am:{}},ACT={};
 function CF(){return SH.cfg||{}}
 function LVH(){return+(CF().liveHour||21)}
 function LVM(){return+(CF().liveMin||30)}
@@ -238,7 +238,7 @@ async function init(){
   try{DB.doc("cfg/main").onSnapshot(function(s){SH.cfg=s.data()||{}},function(){})}catch(e){}}
 
  if(!DB&&window.SNAP){for(var k in SNAP)SH[k]=SNAP[k];if(!ls("ec_user")&&!window.FBCFG0){}
-var APP_VER=window.APP_VER=22;
+var APP_VER=window.APP_VER=23;
 try{fetch("https://raw.githubusercontent.com/shohoggonitacademy8159-afk/jec-data/main/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!(+j.v>APP_VER)||!j.url)return;if(ls("ec_updskip")==j.v)return;var d=document.createElement("div");d.style.cssText="position:fixed;left:10px;right:10px;bottom:70px;z-index:99999;background:#1565d8;color:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 4px 16px rgba(0,0,0,.3);font-size:15px";d.innerHTML='<b>নতুন আপডেট এসেছে!</b><br><span style="font-size:13px">'+(j.note||"অ্যাপের নতুন সংস্করণ ডাউনলোড করুন।")+'</span><div style="margin-top:8px;display:flex;gap:8px"><a href="'+j.url+'" target="_blank" style="background:#fff;color:#1565d8;padding:8px 14px;border-radius:10px;font-weight:700;text-decoration:none">আপডেট করুন</a><button id="updx" style="background:transparent;color:#fff;border:1px solid #fff;border-radius:10px;padding:8px 14px">পরে</button></div>';document.body.appendChild(d);document.getElementById("updx").onclick=function(){ls("ec_updskip",j.v);d.remove()}}).catch(function(){})}catch(e){}
 window.GENR=function(R){try{
 var cats=CT.map(function(c){return c[0]}),t0=new Date(Date.now()+216e5),mn=chaps("math").map(function(c){return c[0]}),bl=chaps("bl").map(function(c){return c[0]}),g1=chaps("gkbd").map(function(c){return c[0]}),g2=chaps("gkint").map(function(c){return c[0]}),en=chaps("eng").map(function(c){return c[0]});
@@ -253,9 +253,9 @@ for(var mo=0;mo<4;mo++){var dt=new Date(Date.UTC(t0.getUTCFullYear(),t0.getUTCMo
   R=R.filter(function(x){return!(x.month==rm&&x.cat==ct)});R.push({id:rm+"_"+ct+"_auto",month:rm,cat:ct,items:items,at:0})})}
 }catch(e){}return R};
 var sc=ls("ec_sync");if(sc&&sc.routines){SH.routines=sc.routines;if(sc.notes)SH.notes=sc.notes}SH.routines=GENR((SH.routines||[]).slice());
-try{fetch("https://raw.githubusercontent.com/shohoggonitacademy8159-afk/jec-data/main/sync.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.routines){ls("ec_sync",{routines:j.routines,notes:j.notes||[]});SH.routines=GENR(j.routines.slice());if(j.notes)SH.notes=j.notes;try{if(S.cur===routine||S.cur===home||S.cur===syl)S.cur()}catch(e){}}}).catch(function(){})}catch(e){}
+try{fetch("https://raw.githubusercontent.com/shohoggonitacademy8159-afk/jec-data/main/sync.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.routines){ls("ec_sync",{routines:j.routines,notes:j.notes||[]});SH.routines=GENR(j.routines.slice());if(j.notes)SH.notes=j.notes;try{AMAPPLY()}catch(e){}try{if(S.cur===routine||S.cur===home||S.cur===syl)S.cur()}catch(e){}}}).catch(function(){})}catch(e){}
 try{var cc=ls("ec_curc");if(cc&&cc.pk)SH.cur=[{id:"cache",cur:1,pk:cc.pk}];
-fetch("https://raw.githubusercontent.com/shohoggonitacademy8159-afk/jec-data/main/cur.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.pk&&j.pk.length){SH.cur=[{id:"net",cur:1,pk:j.pk}];ls("ec_curc",{pk:j.pk});try{if(S.cur===curA)curA()}catch(e){}}}).catch(function(){})}catch(e){}
+fetch("https://raw.githubusercontent.com/shohoggonitacademy8159-afk/jec-data/main/cur.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.pk&&j.pk.length){SH.cur=[{id:"net",cur:1,pk:j.pk}];ls("ec_curc",{pk:j.pk});try{AMAPPLY()}catch(e){}try{if(S.cur===curA)curA()}catch(e){}}}).catch(function(){})}catch(e){}
 }
 }
 async function put(c,d){if(!DB){alert("সার্ভার ডেটাবেস সংযুক্ত নেই।");return false}try{await DB.collection(c).add(d);return true}catch(e){alert("সেভ করা যায়নি। পেজটি আপনাকে কন্ট্রিবিউটর হিসেবে শেয়ার করা আছে কি?");return false}}
@@ -2353,7 +2353,7 @@ ACT.odr=async function(d){var o=(S.ords||[])[+d.i];if(!o||!confirm(o.un+" এর
 /* nb81: role entry (admin / user) + Firestore-backed content layer (admin publishes, users receive) */
 (function(){
 if(!window.FBON||!window.FB)return;
-var F=window.FB,COLS=["questions","tests","courses","pdfs","props","notes","cur","routines","syllabus"],CFS=["main","free"];
+var F=window.FB,COLS=["questions","tests","courses","pdfs","props","notes","cur","routines","syllabus"],CFS=["main","free","am"];
 var FSD={},RAW={},ST={},memo={},CFO={},CRAW={},CST={},last=0,CB=null;
 function rid(){var a="abcdefghijklmnopqrstuvwxyz0123456789",s="";for(var i=0;i<20;i++)s+=a[Math.floor(Math.random()*a.length)];return s}
 function cache(k,v){try{ls("ec_fsc_"+k,v)}catch(e){}}
@@ -2372,7 +2372,7 @@ function defCfg(sk,k){var cur=SH[sk];CRAW[k]=cur;
  Object.defineProperty(SH,sk,{configurable:true,enumerable:true,
   get:function(){var o=CFO[k];if(!o)return CRAW[k];var r={},x;for(x in (CRAW[k]||{}))r[x]=CRAW[k][x];for(x in o)r[x]=o[x];return r},
   set:function(v){CRAW[k]=v}})}
-COLS.forEach(defC);defCfg("cfg","main");defCfg("free","free");
+COLS.forEach(defC);defCfg("cfg","main");defCfg("free","free");defCfg("am","am");
 function jparse(o){var x;try{x=o.j?JSON.parse(o.j):o}catch(e){x=o}return x}
 async function lst(c){var out=[],tk="";do{var r=await fetch(F.FS+"/"+c+"?pageSize=300"+(tk?"&pageToken="+encodeURIComponent(tk):""),{headers:await F.auth()});var j=await r.json();if(!r.ok)throw j;(j.documents||[]).forEach(function(d){var x=jparse(F.decF(d.fields||{}));x.id=d.name.split("/").pop();out.push(x)});tk=j.nextPageToken||""}while(tk);return out}
 function refresh(){try{if(window.S&&S.cur&&!S.inExam)S.cur()}catch(e){}}
@@ -2396,7 +2396,7 @@ function docRef(c,id){return{id:id,
  delete:function(){return rm(c,id)},
  get:async function(){var x=(SH[c]||[]).filter(function(y){return y.id==id})[0];return{exists:!!x,data:function(){return x||{}}}},
  onSnapshot:function(cb){try{var x=(SH[c]||[]).filter(function(y){return y.id==id})[0];cb({exists:!!x,data:function(){return x||{}}})}catch(e){}return function(){}}}}
-function cfgRef(n){var sk=n=="main"?"cfg":"free";return{
+function cfgRef(n){var sk=n=="main"?"cfg":n=="am"?"am":"free";return{
  set:async function(d){if(CFS.indexOf(n)<0)return;await F.fset("cfg/"+n,{j:JSON.stringify(d)});CFO[n]=JSON.parse(JSON.stringify(d));cache("cfg_"+n,CFO[n]);await bump("cfg_"+n);refresh()},
  get:async function(){var x=SH[sk]||{};return{exists:true,data:function(){return x}}},
  onSnapshot:function(cb){try{var x=SH[sk]||{};cb({exists:true,data:function(){return x}})}catch(e){}return function(){}}}}
@@ -2711,6 +2711,41 @@ var t0=tests;tests=function(){t0();try{if(ADMIN()||hasPaid()||!A||A.querySelecto
 var p0=pay;pay=function(id,p){p0(id,p);try{if(!A||A.querySelector("[data-pst]"))return;var h=A.querySelector("h1");if(!h)return;
  h.insertAdjacentHTML("afterend",'<div class="card" data-pst="1"><h2 style="margin-top:0">পেমেন্টের প্রক্রিয়া</h2><p class="sub" style="margin:0">১। নিচে দেখানো নগদ / বিকাশ / রকেটের যেকোনো একটি নম্বরে কোর্সের পুরো টাকা <b>সেন্ড মানি</b> করুন।<br>২। নিচের ফর্মে মাধ্যম, যে নম্বর থেকে পাঠিয়েছেন, ট্রানজেকশন আইডি (TrxID) ও টাকার অঙ্ক লিখুন।<br>৩। <b>পেমেন্ট জমা দিন</b> চাপুন।<br>৪। অ্যাডমিন TrxID মিলিয়ে অনুমোদন দিলে কোর্স চালু হবে এবং সব পরীক্ষা খুলবে। স্বয়ংক্রিয় যাচাই নেই, তাই কিছু সময় লাগতে পারে।</p></div>')}catch(e){}};
 ACT.bu=function(d){pay(d.id,d.p)};ACT.pkb=function(d){var a=$("agr");if(a&&!a.checked){toast("শর্তাবলিতে সম্মত হতে টিক দিন।");return}pay(d.id,d.p)};
+})();
+
+/* nb93: অটো রুটিন / সাম্প্রতিক তথ্য / সার্কুলার — স্বয়ংক্রিয় ও ম্যানুয়াল সুইচ (cfg/am: rt,cur,circ; 0 = ম্যানুয়াল) */
+(function(){
+window.AMON=function(k){var a=(window.SH&&SH.am)||{};return!(a[k]===0||a[k]==="0"||a[k]===false)};
+var lastF=0;
+window.AMAPPLY=function(){try{
+ if(!AMON("rt")){var r=SH.routines||[];if(r.some(function(x){return/_auto$/.test(x.id||"")}))SH.routines=r.filter(function(x){return!/_auto$/.test(x.id||"")})}
+ else{var r2=SH.routines||[];if(!r2.some(function(x){return/_auto$/.test(x.id||"")}))SH.routines=GENR(r2.slice())}
+ if(!AMON("circ")){var n=SH.notes||[];if(n.some(function(x){return x.circ&&!x.man}))SH.notes=n.filter(function(x){return!(x.circ&&!x.man)})}
+ if(!AMON("cur")){var c=SH.cur||[];if(c.some(function(x){return x.id=="net"||x.id=="cache"}))SH.cur=c.filter(function(x){return x.id!="net"&&x.id!="cache"})}
+ var need=(AMON("circ")&&!(SH.notes||[]).some(function(x){return x.circ&&!x.man}))||(AMON("cur")&&!(SH.cur||[]).some(function(x){return x.id=="net"||x.id=="cache"}));
+ if(need&&Date.now()-lastF>60000){lastF=Date.now();
+  if(AMON("cur")){var cc=ls("ec_curc");if(cc&&cc.pk)SH.cur=(SH.cur||[]).concat([{id:"cache",cur:1,pk:cc.pk}])}
+  if(AMON("circ")){var sc=ls("ec_sync");if(sc&&sc.notes)SH.notes=(SH.notes||[]).concat(sc.notes.filter(function(x){return x.circ}))}
+  var B="https://raw.githubusercontent.com/shohoggonitacademy8159-afk/jec-data/main/";
+  fetch(B+"sync.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.routines){ls("ec_sync",{routines:j.routines,notes:j.notes||[]});if(AMON("circ")&&j.notes){var ex={};(SH.notes||[]).forEach(function(x){ex[x.id]=1});SH.notes=(SH.notes||[]).concat(j.notes.filter(function(x){return x.circ&&!ex[x.id]}))}}}).catch(function(){});
+  fetch(B+"cur.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(AMON("cur")&&j&&j.pk&&j.pk.length){ls("ec_curc",{pk:j.pk});SH.cur=(SH.cur||[]).filter(function(x){return x.id!="net"&&x.id!="cache"}).concat([{id:"net",cur:1,pk:j.pk}]);try{if(S.cur===curA)curA()}catch(e){}}}).catch(function(){})}
+}catch(e){}};
+["circ","curA","routine"].forEach(function(nm){try{var o=window[nm]||eval(nm);if(typeof o!="function")return;var w=function(){AMAPPLY();return o.apply(this,arguments)};if(nm=="circ")circ=w;else if(nm=="curA")curA=w;else routine=w}catch(e){}});
+var GR=window.GENR;window.GENR=function(R){if(!AMON("rt"))return R;return GR(R)};
+try{var AM0=autoMonthEx;autoMonthEx=function(c,m){return AMON("rt")?AM0(c,m):[]}}catch(e){}
+function row3(k,t,sub){var a=AMON(k);return'<div style="padding:10px 0;border-top:1px solid var(--line)"><b>'+t+'</b><div class="sub" style="margin:2px 0 6px">'+sub+'</div><label style="display:inline-flex;gap:6px;align-items:center;margin-right:18px"><input type="checkbox" data-a="amt" data-k="'+k+'" data-m="1"'+(a?" checked":"")+'> স্বয়ংক্রিয়</label><label style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" data-a="amt" data-k="'+k+'" data-m="0"'+(a?"":" checked")+'> ম্যানুয়াল</label></div>'}
+function amCard(){var h='<div class="card"><h2>⚙️ স্বয়ংক্রিয় / ম্যানুয়াল</h2><p class="sub">স্বয়ংক্রিয় টিক দিলে নিজে থেকে যোগ হবে। ম্যানুয়াল টিক দিলে স্বয়ংক্রিয় যোগ হওয়া বিষয় ব্যবহারকারীদের কাছে দেখাবে না; আপনি নিজে যোগ করবেন।</p>'+
+ row3("rt","📅 অটো রুটিন","স্বয়ংক্রিয়: কোর্স ও মাসের রুটিন নিজে তৈরি হয়।")+row3("cur","📰 সাম্প্রতিক তথ্য","স্বয়ংক্রিয়: প্রতিদিন ১০টি প্রশ্ন নিজে যোগ হয়।")+row3("circ","💼 সার্কুলার","স্বয়ংক্রিয়: চাকরির বিজ্ঞপ্তি নিজে যোগ হয়।")+'</div>';
+ if(!AMON("rt"))h+='<div class="card"><h2>📅 ম্যানুয়াল রুটিন</h2><p class="sub">মেনু থেকে রুটিন বিভাগে গিয়ে অ্যাডমিন বিল্ডার দিয়ে রুটিন বানান।</p></div>';
+ if(!AMON("cur"))h+='<div class="card"><h2>📰 সাম্প্রতিক তথ্য — প্রশ্ন যোগ</h2>'+fld("amq","প্রশ্ন")+fld("amo1","অপশন ১")+fld("amo2","অপশন ২")+fld("amo3","অপশন ৩")+fld("amo4","অপশন ৪")+fld("amans","সঠিক উত্তর (১-৪)","number")+fld("amex","ব্যাখ্যা")+fld("amdt","তারিখ","date")+'<button class="primary" data-a="amc">প্রশ্ন যোগ করুন</button></div>';
+ if(!AMON("circ"))h+='<div class="card"><h2>💼 সার্কুলার যোগ</h2>'+fld("acT","বিজ্ঞপ্তির শিরোনাম")+fld("acO","প্রতিষ্ঠান")+fld("acP","পদ")+fld("acD","আবেদনের শেষ তারিখ","date")+fld("acU","বিস্তারিত লিংক")+'<button class="primary" data-a="amr">সার্কুলার যোগ করুন</button></div>';
+ return h}
+var ad=adm;adm=function(){ad();try{if(!ADMIN())return;var h=A.querySelector("h1");if(h)h.insertAdjacentHTML("afterend",amCard());if($("amdt"))$("amdt").value=tdy()}catch(e){}};
+ACT.amt=async function(d){if(!DB)return;var o={rt:AMON("rt")?1:0,cur:AMON("cur")?1:0,circ:AMON("circ")?1:0};o[d.k]=+d.m;try{await DB.doc("cfg/am").set(o);SH.am=o;AMAPPLY();toast(+d.m?"স্বয়ংক্রিয় চালু হয়েছে।":"ম্যানুয়াল চালু হয়েছে।")}catch(e){alert("সেভ করা যায়নি।")}adm()};
+ACT.amc=async function(){var q=v("amq").trim(),o=[1,2,3,4].map(function(i){return v("amo"+i).trim()}),a=(+v("amans"))-1;if(!q||o.some(function(x){return!x})||!(a>=0&&a<4)){alert("প্রশ্ন, ৪টি অপশন ও সঠিক উত্তর (১-৪) দিন।");return}
+ try{await DB.doc("cur/m"+Date.now()).set({cur:1,pk:[[q,o,a,v("amex").trim(),v("amdt")||tdy()]]});toast("যোগ হয়েছে।");adm()}catch(e){alert("সেভ করা যায়নি।")}};
+ACT.amr=async function(){var t=v("acT").trim();if(!t){alert("শিরোনাম দিন।");return}
+ var d={circ:1,man:1,text:t,org:v("acO").trim(),post:v("acP").trim(),dl:v("acD"),url:v("acU").trim(),src:"অ্যাডমিন",at:Date.now()};if(await put("notes",d)){toast("যোগ হয়েছে।");adm()}};
 })();
 /* nb89: ৫ম অপশন (ঙ) লেবেল — ম্যাট্রিক্স-ধাঁচের প্রশ্নের জন্য */
 (function(){try{if(typeof LB!="undefined"&&LB.length<5)LB[4]="ঙ"}catch(e){}})();
