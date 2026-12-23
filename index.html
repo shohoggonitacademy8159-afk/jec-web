@@ -238,7 +238,7 @@ async function init(){
   try{DB.doc("cfg/main").onSnapshot(function(s){SH.cfg=s.data()||{}},function(){})}catch(e){}}
 
  if(!DB&&window.SNAP){for(var k in SNAP)SH[k]=SNAP[k];if(!ls("ec_user")&&!window.FBCFG0){}
-var APP_VER=window.APP_VER=36;
+var APP_VER=window.APP_VER=37;
 try{fetch("https://raw.githubusercontent.com/shohoggonitacademy8159-afk/jec-data/main/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!(+j.v>APP_VER)||!j.url)return;if(ls("ec_updskip")==j.v)return;var d=document.createElement("div");d.style.cssText="position:fixed;left:10px;right:10px;bottom:70px;z-index:99999;background:#1565d8;color:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 4px 16px rgba(0,0,0,.3);font-size:15px";d.innerHTML='<b>নতুন আপডেট এসেছে!</b><br><span style="font-size:13px">'+((function(){try{return ADMIN()&&j.note?"🛠️ "+esc(j.note):0}catch(e){return 0}})()||"অ্যাপের নতুন সংস্করণ এসেছে। আপডেট করে নিন।")+'</span><div style="margin-top:8px;display:flex;gap:8px"><a href="'+j.url+'" target="_blank" style="background:#fff;color:#1565d8;padding:8px 14px;border-radius:10px;font-weight:700;text-decoration:none">আপডেট করুন</a><button id="updx" style="background:transparent;color:#fff;border:1px solid #fff;border-radius:10px;padding:8px 14px">পরে</button></div>';document.body.appendChild(d);document.getElementById("updx").onclick=function(){ls("ec_updskip",j.v);d.remove()}}).catch(function(){})}catch(e){}
 window.GENR=function(R){try{
 var cats=CT.map(function(c){return c[0]}),t0=new Date(Date.now()+216e5),mn=chaps("math").map(function(c){return c[0]}),bl=chaps("bl").map(function(c){return c[0]}),g1=chaps("gkbd").map(function(c){return c[0]}),g2=chaps("gkint").map(function(c){return c[0]}),en=chaps("eng").map(function(c){return c[0]});
@@ -2815,7 +2815,7 @@ try{fetch(U+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json(
 })();
 /* nb98: ট্যাবভিত্তিক সিলেবাস রুটিন (বিসিএস, নন-ক্যাডার, প্রাথমিক, শিক্ষক নিবন্ধন, ব্যাংক, ১১-২০ গ্রেড, অন্যান্য) */
 (function(){
-var DUR=[[3,"৩ মাস",2],[6,"৬ মাস",3],[12,"১ বছর",4]];
+var DUR=[[3,"৩ মাস",1],[6,"৬ মাস",2],[12,"১ বছর",3]];
 var PF=[
 ["bcs","বিসিএস প্রিলি",100,[60,90],"অতি কঠিন",[["bl",8],["bs",7],["eng",8],["engl",7],["gkbd",20],["gkint",12],["sci",8],["it",8],["math",10],["men",8]],"৫০তম বিসিএস বণ্টন (২০০ নম্বর): বাংলা ৩০, ইংরেজি ৩০, বাংলাদেশ ২৫, আন্তর্জাতিক ২৫, ভূগোল ১০, বিজ্ঞান ১৫, কম্পিউটার ১৫, গণিত ২০, মানসিক দক্ষতা ১৫, নৈতিকতা ১৫"],
 ["noncad","নন-ক্যাডার",100,[50,75],"কঠিন",[["bl",15],["bs",10],["eng",25],["gkbd",13],["gkint",12],["math",15],["sci",5],["men",5]],"বাংলা ২৫, ইংরেজি ২৫, সাধারণ জ্ঞান ২৫, গণিত ও মানসিক দক্ষতা ২৫"],
@@ -2829,21 +2829,25 @@ function pf(c){return PF.filter(function(x){return x[0]==c})[0]}
 function addD(ds,n){return new Date(Date.parse(ds+"T00:00:00Z")+n*864e5).toISOString().slice(0,10)}
 function lvl(h){return h>=85?"অতি কঠিন":h>=60?"কঠিন":h>=45?"মাঝারি-কঠিন":"মধ্যম"}
 function pool(k,rx){if(!F[k])return[];var c;try{c=chaps(k)}catch(e){return[]}var re=rx?new RegExp(rx):null;c=c.filter(function(x){return!re||re.test(x[0])});var g=c.filter(function(x){return x[1].length>=8});return(g.length?g:c).map(function(x){return x[0]})}
-window.PLAN2=function(cat,M,start){var P=pf(cat),dc=DUR.filter(function(x){return x[0]==M})[0],iv=dc[2],slots=Math.floor(Math.round(M*30.4)/iv),K=Math.max(6,Math.round(P[2]/8)),W=P[5],tot=0,pl=[],items=[];
- W.forEach(function(w){var p=pool(w[0],w[2]);if(p.length){pl.push({s:w[0],w:w[1],p:p,i:0});tot+=w[1]}});
- pl.forEach(function(x){x.n=Math.max(1,Math.round(K*x.w/tot))});
- for(var e=0;e<slots;e++){var sy=[];pl.forEach(function(x){for(var j=0;j<x.n;j++){var ch=x.p[x.i%x.p.length];x.i++;if(!sy.some(function(t){return t.s==x.s&&t.ch==ch}))sy.push({s:x.s,ch:ch})}});
-  var hp=Math.round((P[3][0]+(P[3][1]-P[3][0])*(slots>1?e/(slots-1):0))/5)*5;
-  items.push({date:addD(start,e*iv),title:P[1]+" মডেল টেস্ট "+bn(e+1),marks:P[2],syll:sy,hp:hp,note:"কঠিনতা: "+lvl(hp)+" ("+bn(hp)+"% কঠিন প্রশ্ন)"})}
- return{cat:cat,M:M,iv:iv,items:items,K:K}};
+window.PLAN2=function(cat,M,start){var P=pf(cat),dc=DUR.filter(function(x){return x[0]==M})[0],iv=dc[2],S=Math.floor(Math.round(M*30.4)/iv),rv=Math.max(2,Math.round(S*0.1)),Sm=S-rv,W=P[5],pl=[],seq=[],items=[];
+ W.forEach(function(w){var p=pool(w[0],w[2]);if(p.length)pl.push({s:w[0],p:p,i:0})});
+ var N=pl.reduce(function(a,x){return a+x.p.length},0);
+ while(seq.length<N){var b=null,bv=1e9;pl.forEach(function(x){if(x.i>=x.p.length)return;var v=(x.i+1)/x.p.length;if(v<bv){bv=v;b=x}});seq.push({s:b.s,ch:b.p[b.i]});b.i++}
+ var k=Math.max(1,Math.round(N/Math.max(1,Sm))),ne=0,nr=0,fin="";
+ for(var e=0;e<S;e++){var rev=e>=Sm,sy=[];
+  if(!rev){var f0=Math.floor(e*N/Sm),f1=Math.max(f0+1,Math.floor((e+1)*N/Sm));sy=seq.slice(f0,Math.min(N,f1));ne++;if(e==Sm-1)fin=addD(start,e*iv)}
+  else{nr++;var m=Math.min(N,Math.max(4,k)),st=Math.max(1,Math.floor(N/m));for(var j=0;j<m;j++){var c=seq[(nr*7+j*st)%N];if(!sy.some(function(t){return t.s==c.s&&t.ch==c.ch}))sy.push(c)}}
+  var hp=Math.round((P[3][0]+(P[3][1]-P[3][0])*(S>1?e/(S-1):0))/5)*5;
+  items.push({date:addD(start,e*iv),title:P[1]+" · "+dc[1]+"ের কোর্স · "+(rev?"রিভিশন টেস্ট ":"মডেল টেস্ট ")+bn(e+1),marks:30,syll:sy,hp:hp,note:(rev?"রিভিশন: পুরো সিলেবাস থেকে মিশ্র। ":"")+"কঠিনতা: "+lvl(hp)})}
+ return{cat:cat,M:M,iv:iv,items:items,K:k,N:N,S:S,ne:ne,nr:nr,fin:fin}};
 function pid(c,M){return"pl-"+c+"-"+M+"-"}
 function pubd(c,M){return(SH.routines||[]).filter(function(r){return(r.id||"").indexOf(pid(c,M))==0})}
 function legacy(){return(SH.routines||[]).filter(function(r){return/^plan\d+-/.test(r.id||"")})}
-function card(){var st=addD(tdy(),1),h='<div class="card" id="pl2"><h2>📅 ট্যাবভিত্তিক সিলেবাস রুটিন</h2><p class="sub">প্রতিটি ট্যাবের নিজস্ব সিলেবাস অনুযায়ী আলাদা রুটিন তৈরি আছে। টিক দিলে শুধু ওই ট্যাবের ব্যবহারকারীরা আগামীকাল থেকে দেখবেন। বিসিএসে কঠিন থেকে অতি কঠিন, নন-ক্যাডারে কঠিন, প্রাথমিক ও শিক্ষক নিবন্ধনে মধ্যম মানের প্রশ্ন আসবে।</p>';
+function card(){var st=addD(tdy(),1),h='<div class="card" id="pl2"><h2>📅 ট্যাবভিত্তিক কোর্স রুটিন (৩ মাস / ৬ মাস / ১ বছর)</h2><p class="sub">প্রতিটি ট্যাবে ৩টি কোর্স। প্রতিটি পরীক্ষা ৩০ নম্বরের; ৩ মাসে প্রতিদিন, ৬ মাসে একদিন পরপর, ১ বছরে প্রতি ৩ দিনে একটি পরীক্ষা। কোর্সের মেয়াদের মধ্যেই পুরো সিলেবাস শেষ হয়, শেষে রিভিশন। টিক দিলে আগামীকাল থেকে শুরু; ব্যবহারকারী যে কোর্সে এনরোল করবেন শুধু সেটির পরীক্ষা দেখবেন। বিসিএসে কঠিন থেকে অতি কঠিন, নন-ক্যাডারে কঠিন, প্রাথমিক ও শিক্ষক নিবন্ধনে মধ্যম মানের প্রশ্ন আসবে।</p>';
  if(legacy().length)h+='<div style="padding:8px;border:1px solid #c60;border-radius:8px;margin:8px 0"><b>⚠️ আগের "সব ট্যাবের জন্য এক রুটিন" প্রকাশিত আছে।</b> এটি সব ট্যাবে দেখায়। <button data-a="plleg">পুরনোটি সরান</button></div>';
  PF.forEach(function(P){h+='<div style="padding:10px 0;border-top:1px solid var(--line)"><b>'+P[1]+'</b> <span class="chip">'+P[4]+' মানের প্রশ্ন</span><div class="sub" style="margin:2px 0 6px">'+P[6]+'</div><div style="display:flex;flex-wrap:wrap;gap:14px">';
   DUR.forEach(function(d){var on=pubd(P[0],d[0]).length>0;h+='<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-a="plt2" data-c="'+P[0]+'" data-m="'+d[0]+'"'+(on?" checked":"")+'> '+d[1]+(on?' ✅':'')+'</label>'});
-  h+='</div><details><summary class="sub" style="cursor:pointer">নমুনা: প্রথম ৩টি পরীক্ষা</summary>'+PLAN2(P[0],3,st).items.slice(0,3).map(function(e){return'<div class="sub" style="margin:4px 0"><b>'+dfmt(e.date)+'</b> · '+bn(e.marks)+' নম্বর · '+lvl(e.hp)+'<br>'+e.syll.map(function(t){return esc(F[t.s].n+": "+t.ch)}).join("; ")+'</div>'}).join("")+'</details><div style="margin-top:6px"><button data-a="plc2" data-c="'+P[0]+'">এই ট্যাবের ৩টি রুটিনই প্রকাশ</button> <button data-a="plx2" data-c="'+P[0]+'">এই ট্যাবের সব সরান</button></div></div>'});
+  h+='</div><div class="sub" style="margin:4px 0">'+DUR.map(function(d){var Q=PLAN2(P[0],d[0],st);return d[1]+': '+bn(Q.S)+'টি পরীক্ষা, সিলেবাস শেষ '+dfmt(Q.fin||Q.items[Q.items.length-1].date)}).join(' · ')+'</div><details><summary class="sub" style="cursor:pointer">নমুনা: ৩ মাসের কোর্সের প্রথম ৩টি পরীক্ষা</summary>'+PLAN2(P[0],3,st).items.slice(0,3).map(function(e){return'<div class="sub" style="margin:4px 0"><b>'+dfmt(e.date)+'</b> · '+bn(e.marks)+' নম্বর · '+lvl(e.hp)+'<br>'+e.syll.map(function(t){return esc(F[t.s].n+": "+t.ch)}).join("; ")+'</div>'}).join("")+'</details><div style="margin-top:6px"><button data-a="plc2" data-c="'+P[0]+'">এই ট্যাবের ৩টি রুটিনই প্রকাশ</button> <button data-a="plx2" data-c="'+P[0]+'">এই ট্যাবের সব সরান</button></div></div>'});
  return h+'<div class="row" style="margin-top:10px"><button class="primary" style="margin:0" data-a="plall2">সব ট্যাবের সব রুটিন প্রকাশ</button><button data-a="plnone2">সব সরান</button></div></div>'}
 async function clear(c,M){var L=(SH.routines||[]).filter(function(r){var i=r.id||"";return c?(M?i.indexOf(pid(c,M))==0:i.indexOf("pl-"+c+"-")==0):i.indexOf("pl-")==0});for(var i=0;i<L.length;i++)await DB.doc("routines/"+L[i].id).delete()}
 async function pub(c,M){await clear(c,M);var P=PLAN2(c,M,addD(tdy(),1)),by={};P.items.forEach(function(e){(by[e.date.slice(0,7)]=by[e.date.slice(0,7)]||[]).push(e)});
@@ -2884,6 +2888,33 @@ function card(){var d=document.createElement("div");d.className="card";d.id="upd
  Promise.all([fetch(B+"version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).catch(function(){return null}),fetch(B+"qx/manifest.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).catch(function(){return null})]).then(function(a){var v=a[0],m=a[1],e=$("unb");if(!e)return;
   e.innerHTML='<b>অ্যাপ সংস্করণ:</b> এই ডিভাইসে '+bn(APP_VER)+(v?', সর্বশেষ '+bn(v.v)+'<br>'+esc(v.note||""):"")+(m?'<br><br><b>প্রশ্নের আপডেট (v'+bn(m.v)+'):</b><br>'+esc(m.anote||m.note||""):"")})}
 var a0=adm;adm=function(){a0();try{if(ADMIN()&&!$("updnote"))card()}catch(e){}};ACT.am=adm;
+})();
+/* nb101: প্রতিটি ট্যাবে ৩টি কোর্স (৩ মাস / ৬ মাস / ১ বছর); এনরোল করা কোর্সের পরীক্ষাই শুধু দেখা যায় */
+(function(){
+var CD=[[3,"৩ মাসের কোর্স","প্রতিদিন একটি পরীক্ষা","#2b66e0","📘"],[6,"৬ মাসের কোর্স","একদিন পরপর একটি পরীক্ষা","#16a34a","📗"],[12,"১ বছরের কোর্স","প্রতি ৩ দিনে একটি পরীক্ষা","#e8590c","📙"]];
+function pm(id){var m=/^pl-(.+)-(\d+)-\d{4}-\d\d$/.exec(id||"");return m?{c:m[1],M:+m[2]}:null}
+window.tcEnr=function(c,v){if(v!==undefined){ls("ec_tc_"+c,v||null);return v}return+(ls("ec_tc_"+c)||0)};
+var ae=allEx;S.tcAll=0;
+allEx=function(){var o=ae();if(S.tcAll)return o;return o.filter(function(e){var p=pm(e.doc);return!p||tcEnr(p.c)==p.M})};
+var ql=window.qLock;if(ql)window.qLock=function(k){S.tcAll=1;try{return ql(k)}finally{S.tcAll=0}};
+function its(c,M){var o=[];(SH.routines||[]).forEach(function(R){var p=pm(R.id);if(p&&p.c==c&&p.M==M)(R.items||[]).forEach(function(it){o.push(it)})});return o.sort(function(a,b){return a.date<b.date?-1:1})}
+function cd(M){return CD.filter(function(x){return x[0]==M})[0]}
+function box(k){var en=tcEnr(k),h='<div class="card" id="tcc"><h2>📚 কোর্স নির্বাচন করুন</h2><p class="sub" style="margin:0 0 8px">'+(en?'আপনি <b>'+cd(en)[1]+'</b>-এ আছেন। এই ট্যাবে শুধু এই কোর্সের পরীক্ষা দেখাবে।':'যেকোনো একটি কোর্সে এনরোল করুন। প্রতিটি পরীক্ষা ৩০ নম্বরের; কোর্সের মেয়াদের মধ্যে পুরো সিলেবাস শেষ হবে।')+'</p><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">';
+ CD.forEach(function(d){var on=en==d[0],pb=its(k,d[0]).length>0;h+='<button data-a="tco" data-c="'+k+'" data-m="'+d[0]+'" style="margin:0;padding:10px 4px;border-radius:12px;border:2px solid '+d[3]+';background:'+(on?d[3]:"transparent")+';color:'+(on?"#fff":"var(--ink)")+';display:flex;flex-direction:column;align-items:center;gap:2px;min-height:0"><span style="font-size:22px">'+d[4]+'</span><b style="font-size:14px">'+d[1]+'</b><span style="font-size:11px;opacity:.85">'+(on?"✅ এনরোল করা":pb?"চলছে":"শীঘ্রই")+'</span></button>'});
+ return h+'</div></div>'}
+var cg1=cg;cg=function(k){cg1(k);try{if(!A||$("tcc"))return;var x=A.querySelector(".ban")||A.querySelector("p.sub")||A.querySelector("h1");if(x)x.insertAdjacentHTML("afterend",box(k))}catch(e){}};
+ACT.cg=function(d){cg(d.k)};
+ACT.tco=function(d){var k=d.c,M=+d.m,c=cd(M),L=its(k,M),td=tdy(),en=tcEnr(k),on=en==M,tn=catName(k);S.cur=function(){ACT.tco(d)};shell(1);
+ var main=L.filter(function(e){return!/রিভিশন/.test(e.title)}),fin=main.length?main[main.length-1].date:"",up=L.filter(function(e){return e.date>=td}).slice(0,10);
+ var h='<div class="top"><button class="link" data-a="cg" data-k="'+k+'">← '+esc(tn)+'</button></div><h1>'+c[4]+' '+esc(tn)+' · '+c[1]+'</h1>';
+ h+='<div class="card"><p style="margin:0 0 6px">✅ প্রতিটি পরীক্ষা <b>৩০ নম্বরের</b> (সময় প্রায় ১২ মিনিট)<br>✅ '+c[2]+'<br>✅ '+(L.length?'মোট <b>'+bn(L.length)+'টি</b> পরীক্ষা: '+dfmt(L[0].date)+' থেকে '+dfmt(L[L.length-1].date):'কোর্সের মেয়াদ '+c[1].replace("ের কোর্স",""))+'<br>✅ '+(fin?'<b>'+dfmt(fin)+'</b>-এর মধ্যে পুরো সিলেবাস শেষ, তারপর রিভিশন টেস্ট':'মেয়াদের মধ্যেই পুরো সিলেবাস শেষ, শেষে রিভিশন টেস্ট')+'<br>✅ শুরুতে মধ্যম, ধীরে ধীরে কঠিন প্রশ্ন</p>'+
+  (on?'<div class="ban">✅ আপনি এই কোর্সে এনরোল করেছেন। '+esc(tn)+' ট্যাব ও হোমে এই কোর্সের পরীক্ষা দেখাবে।</div><button data-a="tcx" data-c="'+k+'">কোর্স ছেড়ে দিন</button>':
+   '<button class="primary" data-a="tcy" data-c="'+k+'" data-m="'+M+'">'+(en?'এই কোর্সে যান (আগের '+cd(en)[1]+' বাদ যাবে)':'এই কোর্সে এনরোল করুন')+'</button>')+'</div>';
+ if(!L.length)h+='<div class="card"><p class="sub" style="margin:0">এই কোর্সের রুটিন এখনো প্রকাশিত হয়নি। এনরোল করে রাখলে প্রকাশ হওয়ামাত্র পরীক্ষা দেখতে পাবেন।'+(ADMIN()?'<br><b>অ্যাডমিন:</b> অ্যাডমিন প্যানেলের "ট্যাবভিত্তিক কোর্স রুটিন" থেকে প্রকাশ করুন।':'')+'</p></div>';
+ else h+='<h2>পরবর্তী পরীক্ষা ও সিলেবাস</h2>'+(up.length?up.map(function(e){return'<div class="card"><div style="display:flex;justify-content:space-between;gap:6px"><span class="sub" style="margin:0">'+dfmt(e.date)+'</span>'+(e.date==td?'<span class="chip red">🔴 আজ</span>':'<span class="chip">আসন্ন</span>')+'</div><h2 style="margin:4px 0">'+esc(e.title)+'</h2><div>'+e.syll.map(function(t){return'<span class="chip">'+esc(tlabel(t))+'</span>'}).join("")+'</div></div>'}).join(""):'<div class="card"><p class="sub" style="margin:0">কোর্সের সব পরীক্ষা শেষ।</p></div>');
+ A.innerHTML=h;window.scrollTo&&window.scrollTo(0,0)};
+ACT.tcy=function(d){tcEnr(d.c,+d.m);toast("এনরোল হয়েছে।");ACT.tco(d)};
+ACT.tcx=function(d){ask("কোর্স ছেড়ে দেবেন? এই ট্যাবে কোর্সের পরীক্ষা আর দেখাবে না।",function(){tcEnr(d.c,0);toast("কোর্স ছাড়া হয়েছে।");cg(d.c)})};
 })();
 </script>
 </body>
