@@ -238,7 +238,7 @@ async function init(){
   try{DB.doc("cfg/main").onSnapshot(function(s){SH.cfg=s.data()||{}},function(){})}catch(e){}}
 
  if(!DB&&window.SNAP){for(var k in SNAP)SH[k]=SNAP[k];if(!ls("ec_user")&&!window.FBCFG0){}
-var APP_VER=window.APP_VER=38;
+var APP_VER=window.APP_VER=39;
 try{fetch("https://raw.githubusercontent.com/shohoggonitacademy8159-afk/jec-data/main/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!(+j.v>APP_VER)||!j.url)return;if(ls("ec_updskip")==j.v)return;var d=document.createElement("div");d.style.cssText="position:fixed;left:10px;right:10px;bottom:70px;z-index:99999;background:#1565d8;color:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 4px 16px rgba(0,0,0,.3);font-size:15px";d.innerHTML='<b>নতুন আপডেট এসেছে!</b><br><span style="font-size:13px">'+((function(){try{return ADMIN()&&j.note?"🛠️ "+esc(j.note):0}catch(e){return 0}})()||"অ্যাপের নতুন সংস্করণ এসেছে। আপডেট করে নিন।")+'</span><div style="margin-top:8px;display:flex;gap:8px"><a href="'+j.url+'" target="_blank" style="background:#fff;color:#1565d8;padding:8px 14px;border-radius:10px;font-weight:700;text-decoration:none">আপডেট করুন</a><button id="updx" style="background:transparent;color:#fff;border:1px solid #fff;border-radius:10px;padding:8px 14px">পরে</button></div>';document.body.appendChild(d);document.getElementById("updx").onclick=function(){ls("ec_updskip",j.v);d.remove()}}).catch(function(){})}catch(e){}
 window.GENR=function(R){try{
 var cats=CT.map(function(c){return c[0]}),t0=new Date(Date.now()+216e5),mn=chaps("math").map(function(c){return c[0]}),bl=chaps("bl").map(function(c){return c[0]}),g1=chaps("gkbd").map(function(c){return c[0]}),g2=chaps("gkint").map(function(c){return c[0]}),en=chaps("eng").map(function(c){return c[0]});
@@ -2925,6 +2925,55 @@ function noPkg(back){var o=document.createElement("div");o.style.cssText="positi
  document.body.appendChild(o);o.querySelector("#npn").onclick=function(){o.remove()};o.querySelector("#npy").onclick=function(){o.remove();S.pkgBack=back;ACT.pkg()}}
 window.noPkg=noPkg;
 var rt=ACT.rt;ACT.rt=function(d){try{if(!ADMIN()){S.tcAll=1;var e=allEx().filter(function(x){return x.key==d.k})[0];S.tcAll=0;var p=e&&pm(e.doc);if(p&&tcEnr()!=p.M){var cur=S.cur;noPkg(cur);return}}}catch(x){S.tcAll=0}return rt.apply(this,arguments)};
+})();
+/* nb102: প্যাকেজের দাম ও পেমেন্ট (বিকাশ/নগদ/রকেট) — অ্যাডমিন অনুমোদন দিলে অ্যাকাউন্টে মেয়াদসহ প্যাকেজ চালু; শুক্রবারের মডেল টেস্ট সবার জন্য ফ্রি */
+(function(){
+var NM={3:"৩ মাসের কোর্স",6:"৬ মাসের কোর্স",12:"১ বছরের কোর্স"},TG={3:"পুরাতনদের জন্য",6:"মাঝারি প্রস্তুতির জন্য",12:"নতুনদের জন্য"},DY={3:90,6:182,12:365},CL={3:"#2b66e0",6:"#16a34a",12:"#e8590c"},IC={3:"📘",6:"📗",12:"📙"};
+window.PKP=function(){var d={3:[299,199],6:[499,399],12:[799,599]},c=(SH.cfg||{}).pkp||{};[3,6,12].forEach(function(M){if(c[M]&&+c[M][0]>0)d[M]=[+c[M][0],+c[M][1]||0]});return d};
+function price(M){var p=PKP()[M];return p[1]>0&&p[1]<p[0]?p[1]:p[0]}
+function fb(){return!!(window.FBON&&window.FB)}
+function act(){var a=S.appr||[],ex=S.exp||{},best=0,bt=0;[3,6,12].forEach(function(M){var id="pk"+M;if(a.indexOf(id)>=0&&(ex[id]||0)>Date.now()&&ex[id]>bt){best=M;bt=ex[id]}});return{M:best,exp:bt}}
+var tc0=window.tcEnr;window.tcEnr=function(c,v){if(!fb())return tc0(c,v);if(v!==undefined)return v;return act().M};
+function pend(){var L=(ls("ec_pkpend")||[]).filter(function(x){return Date.now()-x.at<15*864e5});return L}
+ACT.pkg=function(){S.cur=ACT.pkg;shell(1);var a=act(),P=PKP(),pd=pend(),h='<h1>📦 প্যাকেজ নির্বাচন</h1><p class="sub">যেকোনো একটি প্যাকেজ নিলে সব ট্যাবে (বিসিএস, প্রাথমিক, শিক্ষক নিবন্ধন, ব্যাংক ইত্যাদি) সেই কোর্সের লাইভ পরীক্ষা দিতে পারবেন। প্রতিটি পরীক্ষা ৩০ নম্বরের; মেয়াদের মধ্যে পুরো সিলেবাস শেষ।</p><div class="ban">🎁 প্রতি শুক্রবারের ২০০ নম্বরের ফুল মডেল টেস্ট সবার জন্য ফ্রি।</div>';
+ if(a.M)h+='<div class="card" style="border-color:#16a34a"><b>✅ আপনার প্যাকেজ: '+NM[a.M]+'</b><p class="sub" style="margin:4px 0 0">মেয়াদ শেষ: '+dfmt(new Date(a.exp+216e5).toISOString().slice(0,10))+'</p></div>';
+ [3,6,12].forEach(function(M){var p=P[M],off=p[1]>0&&p[1]<p[0],pr=price(M),on=a.M==M,pp=pd.filter(function(x){return x.M==M})[0];
+  h+='<div class="card" style="border-left:5px solid '+CL[M]+';position:relative">'+(M==6?'<span class="chip red" style="position:absolute;top:10px;right:10px">⭐ সবচেয়ে জনপ্রিয়</span>':'')+'<h2 style="margin:0">'+IC[M]+' '+NM[M]+'</h2><span class="chip" style="border-color:'+CL[M]+';color:'+CL[M]+';margin-top:4px">'+TG[M]+'</span>'+
+   '<p style="margin:8px 0 2px">'+(off?'<s class="sub" style="font-size:15px">৳'+bn(p[0])+'</s> ':'')+'<b style="font-size:26px;color:'+CL[M]+'">৳'+bn(pr)+'</b> <span class="sub">/ '+bn(DY[M])+' দিন</span>'+(off?' <span class="chip ok">'+bn(p[0]-pr)+' টাকা ছাড়</span>':'')+'</p><p class="sub" style="margin:0 0 8px">দিনে মাত্র ~'+bn(Math.round(pr/DY[M]*10)/10)+' টাকা</p>'+
+   (on?'<div class="ban" style="margin:0">✅ চালু আছে</div>':pp?'<div class="ban off" style="margin:0">⏳ পেমেন্ট যাচাই চলছে (TrxID '+esc(pp.t)+')। অনুমোদন হলে নিজে থেকে চালু হবে।</div>':'<button class="primary" style="margin:0" data-a="pbuy" data-m="'+M+'">'+(a.M?'এই প্যাকেজ নিন':'কিনুন')+'</button>')+'</div>'});
+ if(fb())h+='<button data-a="pref">🔄 পেমেন্ট অনুমোদন হয়েছে কিনা দেখুন</button>';
+ A.innerHTML=h;window.scrollTo&&window.scrollTo(0,0)};
+ACT.pref=async function(){try{await FB.syncAll();toast(act().M?"প্যাকেজ চালু আছে।":"এখনো অনুমোদন হয়নি।")}catch(e){}ACT.pkg()};
+ACT.tcy=function(d){ACT.pbuy({m:d.m})};
+ACT.tcx=function(){toast("প্যাকেজের মেয়াদ শেষ হলে নিজে থেকে বন্ধ হবে।")};
+ACT.pbuy=function(d){var M=+d.m,pr=price(M),pm=typeof PAY=="function"?PAY():[];S.cur=function(){ACT.pbuy(d)};shell(1);
+ var h='<div class="top"><button class="link" data-a="pkg">← প্যাকেজ</button></div><h1>প্যাকেজ কিনুন</h1><div class="card"><h2 style="margin:0">'+IC[M]+' '+NM[M]+'</h2><p class="score" style="font-size:34px;margin:6px 0">৳'+bn(pr)+'</p><p class="sub" style="margin:0">মেয়াদ '+bn(DY[M])+' দিন · সব ট্যাবে পরীক্ষা</p></div>';
+ if(!pm.length){A.innerHTML=h+'<div class="card"><p class="sub" style="margin:0">অ্যাডমিন এখনো পেমেন্ট নম্বর দেননি। কিছুক্ষণ পরে চেষ্টা করুন।</p></div>';return}
+ h+='<div class="card"><h2>১. টাকা পাঠান</h2><p class="sub" style="margin:0 0 6px">নিচের যেকোনো নম্বরে <b>৳'+bn(pr)+'</b> <b>Send Money</b> করুন:</p>'+pm.map(function(x){return'<div class="h"><b>'+esc(x[0])+'</b><span style="font-size:17px;font-weight:700">'+esc(x[1])+'</span></div>'}).join("")+'</div>'+
+  '<div class="card"><h2>২. তথ্য দিন</h2><label for="pm">মাধ্যম</label><select id="pm">'+pm.map(function(x){return'<option>'+esc(x[0])+'</option>'}).join("")+'</select>'+fld("ps","যে নম্বর থেকে পাঠিয়েছেন (01XXXXXXXXX)","tel")+fld("pa","কত টাকা পাঠিয়েছেন","number")+fld("pt2","TrxID (লেনদেন নম্বর)")+'<p class="err" id="er"></p><button class="primary" data-a="pbs" data-m="'+M+'">পেমেন্ট জমা দিন</button><p class="sub" style="margin:8px 0 0">অ্যাডমিন TrxID যাচাই করে অনুমোদন দিলে প্যাকেজ নিজে থেকে চালু হবে।</p></div>';
+ A.innerHTML=h;var pa=$("pa");if(pa)pa.value=pr;window.scrollTo&&window.scrollTo(0,0)};
+ACT.pbs=async function(d){var M=+d.m,pr=price(M),s=(v("ps")||"").replace(/\s|-/g,""),t=(v("pt2")||"").trim().toUpperCase(),sa=+v("pa"),er=$("er");
+ if(!/^01[3-9]\d{8}$/.test(s)||t.length<6||!(sa>0)){er.textContent="সঠিক পাঠানো নম্বর, টাকার অঙ্ক ও TrxID দিন।";return}
+ if(sa<pr){er.textContent="কমপক্ষে ৳"+bn(pr)+" পাঠাতে হবে।";return}
+ if(!fb()){tc0("",M);ls("ec_pkpend",pend().concat([{M:M,t:t,at:Date.now()}]));toast("জমা হয়েছে।");ACT.pkg();return}
+ if(!FB.uid()){er.textContent="আগে লগইন করুন।";return}
+ er.textContent="জমা হচ্ছে…";
+ try{var u=ls("ec_user")||{};await FB.fadd("orders",{uid:FB.uid(),un:u.name||"",ui:u.phone||"",c:"pk"+M,ct:NM[M]+" (প্যাকেজ)",m:v("pm"),s:s,t:t,a:pr,sa:sa,pm:0,d:DY[M],st:"pending",at:Date.now()});
+  ls("ec_pkpend",pend().filter(function(x){return x.M!=M}).concat([{M:M,t:t,at:Date.now()}]));alert("পেমেন্ট জমা হয়েছে। অ্যাডমিন যাচাই করলে প্যাকেজ নিজে থেকে চালু হবে।");ACT.pkg()}catch(e){er.textContent=(FB.em?FB.em(e):"জমা দেওয়া যায়নি।")}};
+/* অ্যাডমিন: দাম নির্ধারণ */
+function pcard(){var P=PKP(),h='<div class="card" id="pkpc"><h2>💰 প্যাকেজের দাম</h2><p class="sub" style="margin:0 0 6px">নিয়মিত দাম ও অফার দাম (অফার না থাকলে ০ দিন)। পেমেন্ট নম্বর আগের মতো সেটিংস থেকে।</p>';
+ [3,6,12].forEach(function(M){h+='<div class="row" style="align-items:end;gap:8px"><div style="flex:1"><label for="pk'+M+'a">'+NM[M]+' — নিয়মিত</label><input id="pk'+M+'a" type="number" value="'+P[M][0]+'"></div><div style="flex:1"><label for="pk'+M+'b">অফার</label><input id="pk'+M+'b" type="number" value="'+P[M][1]+'"></div></div>'});
+ return h+'<button class="primary" data-a="pkps">দাম সংরক্ষণ</button></div>'}
+ACT.pkps=async function(){var o={};[3,6,12].forEach(function(M){o[M]=[+v("pk"+M+"a")||0,+v("pk"+M+"b")||0]});if(![3,6,12].every(function(M){return o[M][0]>0})){alert("নিয়মিত দাম দিন।");return}
+ try{var c=Object.assign({},SH.cfg||{},{pkp:o});await DB.doc("cfg/main").set(c);SH.cfg=c;toast("দাম সংরক্ষিত হয়েছে।")}catch(e){alert("সংরক্ষণ করা যায়নি।")}};
+/* পরীক্ষার অনুমতি: শুক্রবারের লাইভ মডেল টেস্ট সবার জন্য ফ্রি; প্যাকেজ বা পুরোনো পেইড কোর্স থাকলে সব পরীক্ষা; না থাকলে "আপনার কোনো প্যাকেজ নেই" */
+function oldPaid(){try{var en=enr();return CR().some(function(c){return(+c.price>0||(c.plans&&c.plans.length>0))&&en.indexOf(c.id)>=0})}catch(e){return false}}
+function friFree(k){k=String(k||"");if(!/^w\d+$/.test(k))return false;try{return typeof wkState!="function"||wkState(+k.slice(1))=="live"}catch(e){return true}}
+var e1=enr;enr=function(){var a=e1();if(S.pkAllow)return a.concat(["__pk"]);return a};var cr1=CR;CR=function(){var a=cr1();if(S.pkAllow)return a.concat([{id:"__pk",title:"",price:1,days:0}]);return a};
+var bg=begin;begin=function(p,m,l,neg,secs,live){var t=String(l||""),ok=friFree(live)||tcEnr()>0;
+ if(!ADMIN()&&!ok&&t.indexOf("সাম্প্রতিক তথ্য")!=0&&t.indexOf("জব সলিউশন")!=0&&!oldPaid()){if(window.noPkg)noPkg(S.cur);return}
+ S.pkAllow=ok?1:0;try{return bg.apply(this,arguments)}finally{S.pkAllow=0}};
+var a2=adm;adm=function(){a2();try{if(!ADMIN())return;var x=$("pl2")||A.querySelector("h1");if(x&&!$("pkpc"))x.insertAdjacentHTML(x.id=="pl2"?"beforebegin":"afterend",pcard())}catch(e){}};ACT.am=adm;
 })();
 </script>
 </body>
