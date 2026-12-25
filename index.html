@@ -238,7 +238,7 @@ async function init(){
   try{DB.doc("cfg/main").onSnapshot(function(s){SH.cfg=s.data()||{}},function(){})}catch(e){}}
 
  if(!DB&&window.SNAP){for(var k in SNAP)SH[k]=SNAP[k];if(!ls("ec_user")&&!window.FBCFG0){}
-var APP_VER=window.APP_VER=43;
+var APP_VER=window.APP_VER=44;
 try{fetch("https://raw.githubusercontent.com/shohoggonitacademy8159-afk/jec-data/main/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!(+j.v>APP_VER)||!j.url)return;if(ls("ec_updskip")==j.v)return;var d=document.createElement("div");d.style.cssText="position:fixed;left:10px;right:10px;bottom:70px;z-index:99999;background:#1565d8;color:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 4px 16px rgba(0,0,0,.3);font-size:15px";d.innerHTML='<b>নতুন আপডেট এসেছে!</b><br><span style="font-size:13px">'+((function(){try{return ADMIN()&&j.note?"🛠️ "+esc(j.note):0}catch(e){return 0}})()||"অ্যাপের নতুন সংস্করণ এসেছে। আপডেট করে নিন।")+'</span><div style="margin-top:8px;display:flex;gap:8px"><a href="'+j.url+'" target="_blank" style="background:#fff;color:#1565d8;padding:8px 14px;border-radius:10px;font-weight:700;text-decoration:none">আপডেট করুন</a><button id="updx" style="background:transparent;color:#fff;border:1px solid #fff;border-radius:10px;padding:8px 14px">পরে</button></div>';document.body.appendChild(d);document.getElementById("updx").onclick=function(){ls("ec_updskip",j.v);d.remove()}}).catch(function(){})}catch(e){}
 window.GENR=function(R){try{
 var cats=CT.map(function(c){return c[0]}),t0=new Date(Date.now()+216e5),mn=chaps("math").map(function(c){return c[0]}),bl=chaps("bl").map(function(c){return c[0]}),g1=chaps("gkbd").map(function(c){return c[0]}),g2=chaps("gkint").map(function(c){return c[0]}),en=chaps("eng").map(function(c){return c[0]});
@@ -2473,7 +2473,7 @@ var st=document.createElement("style");st.textContent=
 document.head.appendChild(st);
 function ytId(u){u=String(u||"").trim();var m=u.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|live\/|shorts\/|v\/))([A-Za-z0-9_-]{11})/);if(m)return m[1];return/^[A-Za-z0-9_-]{11}$/.test(u)?u:""}
 function vids(){return(SH.notes||[]).filter(function(n){return n.vid}).sort(function(a,b){return(b.at||0)-(a.at||0)})}
-function paidOk(v){if(!+v.paid||ADMIN())return true;var en=enr();if(v.course)return en.indexOf(v.course)>=0;return SH.courses.some(function(c){return+c.price>0&&en.indexOf(c.id)>=0})}
+function paidOk(v){if(!+v.paid||ADMIN()||(window.pkAccess&&pkAccess()))return true;var en=enr();if(v.course)return en.indexOf(v.course)>=0;return SH.courses.some(function(c){return+c.price>0&&en.indexOf(c.id)>=0})}
 function play(id,t,url){var o=document.createElement("div");o.className="vpl";
  o.innerHTML='<div class="vbar"><span></span><span><button data-x="y">ইউটিউবে খুলুন</button> <button data-x="c">✕ বন্ধ</button></span></div><iframe allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
  o.firstChild.firstChild.textContent=t;o.querySelector("iframe").src="https://www.youtube-nocookie.com/embed/"+id+"?rel=0&modestbranding=1&playsinline=1";
@@ -2690,13 +2690,10 @@ ACT.cus=async function(d){if(!ADMIN()||!DB)return;var q=v("cu_q");if(!q){alert("
 if(typeof CR!="function"||typeof courses!="function"||!window.MC24)return;
 var MID="monthly24",MM=[1,3,6,12];
 MC24.feat=["প্রতি ৩০ দিনে ১৫টি পরীক্ষা (১ মাসে ১৫, ৩ মাসে ৪৫, ৬ মাসে ৯০, ১২ মাসে ১৮০টি)","প্রতিটি পরীক্ষা ২০ বা ৩০ নম্বরের; সব বিষয়ের মিশ্রণ, প্রতি মাসে নতুন সেট","সময়: ২০ নম্বরে ৮, ৩০ নম্বরে ১২ মিনিট; নেগেটিভ মার্কিং আছে","পরীক্ষা শেষে প্রতিটি প্রশ্নের সঠিক উত্তর ও ব্যাখ্যা দেখা যাবে","ফলাফল, ভুল প্রশ্নের তালিকা ও আর্কাইভ সংরক্ষিত থাকবে","একটি কোর্স কিনলেই অ্যাপের সব কোর্স/পেইড পরীক্ষার বাটন মেয়াদ পর্যন্ত ফ্রি","অনুমোদনের পর কোর্স চালু; মেয়াদ শেষে নবায়ন করতে হবে। পেমেন্ট: নগদ / বিকাশ / রকেট"];
-function ov(){return SH.courses.filter(function(x){return x.id==MID})[0]}
-function priced(){var o=ov();return!!(o&&o.plans&&o.plans.length)}
-var cr0=CR;
-CR=function(){var o=ov(),rest=SH.courses.filter(function(x){return x.id!=MID});
- if(o&&o.plans&&o.plans.length){MC24.plans=o.plans;MC24.ol=o.ol||[];MC24.price=o.plans[0][1];MC24.days=o.plans[0][2]}
- else{MC24.plans=null;MC24.ol=[];MC24.price=0}
- return(priced()||ADMIN()?[MC24]:[]).concat(rest)};
+/* nb104: পুরোনো "মাসিক ১৫ পরীক্ষা কোর্স" আর বিক্রি হয় না; আগের ক্রেতার কাছে মেয়াদ পর্যন্ত থাকে */
+window.pkOld=function(id){var x=(S.exp||{})[id];return(S.appr||[]).indexOf(id)>=0&&(!x||x>Date.now())};
+var cr0=CR;MC24.plans=null;MC24.ol=[];MC24.price=1;
+CR=function(){return(pkOld(MID)?[MC24]:[]).concat(SH.courses.filter(function(x){return x.id!=MID}))};
 var e0=enr;
 enr=function(){var a=e0(),has=false;try{var all=CR();all.forEach(function(c){if((+c.price>0||(c.plans&&c.plans.length))&&a.indexOf(c.id)>=0)has=true});if(has)all.forEach(function(c){if(a.indexOf(c.id)<0)a.push(c.id)})}catch(e){}return a};
 function ex(c,p){var m=p?p[0]:0;if(c.auto)return m?c.auto*m:c.auto;var n=SH.tests.filter(function(t){return t.course==c.id}).length;return n}
@@ -2716,19 +2713,12 @@ var cs1=courses;
 courses=function(){cs1();try{if(!A||!A.querySelector("h1"))return;var g=A.querySelector(".g3");if(!g)return;
  g.outerHTML='<div class="card" style="margin-bottom:12px"><h2 style="margin-top:0">✨ প্যাকেজের সুবিধা</h2><p class="sub" style="margin:0">• একটি কোর্স কিনলেই অ্যাপের সব কোর্স-বাটনের পরীক্ষা মেয়াদ পর্যন্ত ফ্রি<br>• প্রতিটি পরীক্ষায় উত্তর ও ব্যাখ্যা, ফলাফল, ভুল প্রশ্নের তালিকা ও আর্কাইভ<br>• পেমেন্ট নগদ / বিকাশ / রকেটে সেন্ড মানি; TrxID জমা দিলে অ্যাডমিন যাচাই করে চালু করবেন</p></div>'+list()}catch(e){}};
 ACT.crb=function(){courses()};
-/* admin: price entry */
-function pcard(){var o=ov(),pl=(o&&o.plans)||[],old=(o&&o.ol)||[];
- var r=MM.map(function(m,k){var i=pl.findIndex(function(p){return p[0]==m}),p=i>=0?pl[i][1]:"",q=i>=0&&old[i]?old[i]:"";return'<div class="h" style="gap:8px"><b style="min-width:70px">'+(m==12?"১ বছর":bn(m)+" মাস")+'</b><input id="mp'+k+'" type="number" placeholder="দাম ৳" value="'+p+'" style="width:42%"><input id="mo'+k+'" type="number" placeholder="আগের দাম (ঐচ্ছিক)" value="'+q+'" style="width:42%"></div>'}).join("");
- return'<div class="card"><h2>💰 কোর্সের মূল্য নির্ধারণ</h2><p class="sub">"'+esc(MC24.title)+'" কোর্সের প্রতিটি মেয়াদের দাম বসান। দাম ফাঁকা রাখলে ওই মেয়াদ দেখাবে না। কোনো মেয়াদেই দাম না দিলে কোর্সটি ব্যবহারকারীর কাছে লুকানো থাকবে। "আগের দাম" দিলে কাটা দাম ও সাশ্রয় শতাংশ দেখাবে।</p>'+r+'<button class="primary" data-a="pps">দাম সংরক্ষণ</button></div>'}
-var ad1=adm;adm=function(){ad1();try{if(!ADMIN())return;var h=A.querySelector("h1");if(h&&!$("mp0"))h.insertAdjacentHTML("afterend",pcard())}catch(e){}};ACT.am=adm;
-ACT.pps=async function(){if(!ADMIN()||!DB)return;var pl=[],ol=[];MM.forEach(function(m,k){var p=+v("mp"+k),q=+v("mo"+k);if(p>0){pl.push([m,p,m==12?365:m*30]);ol.push(q>p?q:0)}});
- try{await DB.collection("courses").doc(MID).set({title:MC24.title,desc:"",price:pl.length?pl[0][1]:0,days:30,auto:15,qn:30,min:30,plans:pl,ol:ol,at:Date.now()});alert("দাম সংরক্ষণ হয়েছে।");adm()}catch(e){alert("সংরক্ষণ করা যায়নি।")}};
 })();
 /* nb92: কোর্স কেনা ছাড়া কোনো পরীক্ষা শুরু করা যাবে না; "আপনার কোর্স চালু নেই" + প্যাকেজ কিনুন; পেমেন্ট পেজে প্রক্রিয়া */
 (function(){
 if(typeof begin!="function"||typeof enr!="function"||typeof CR!="function")return;
 function isPaid(c){return+c.price>0||(c.plans&&c.plans.length>0)}
-function hasPaid(){var en=enr();return CR().some(function(c){return isPaid(c)&&en.indexOf(c.id)>=0})}
+function hasPaid(){return pkAccess()}
 function freeCourseOk(key){if(!key||String(key).indexOf("t_")!=0)return false;var id=String(key).slice(2),t=SH.tests.filter(function(x){return x.id==id})[0];if(!t||!t.course)return false;var c=CR().filter(function(x){return x.id==t.course})[0];return!!c&&!isPaid(c)&&enr().indexOf(c.id)>=0}
 function dlg(){var o=document.getElementById("nocr");if(o)o.remove();o=document.createElement("div");o.id="nocr";o.style.cssText="position:fixed;inset:0;z-index:99998;background:rgba(10,15,30,.55);display:flex;align-items:center;justify-content:center;padding:20px";
  o.innerHTML='<div style="background:var(--card,#fff);color:var(--ink,#111);border-radius:16px;padding:22px;max-width:360px;width:100%;text-align:center"><div style="font-size:42px">🔒</div><h2 style="margin:6px 0">আপনার কোর্স চালু নেই</h2><p class="sub" style="margin:0 0 14px">পরীক্ষা দিতে একটি কোর্স প্যাকেজ কিনুন। একটি কোর্স কিনলেই সব কোর্স-বাটনের পরীক্ষা মেয়াদ পর্যন্ত ফ্রি।</p><button class="primary" id="nocb" style="margin:0 0 8px;width:100%">প্যাকেজ কিনুন</button><button id="nocx" style="width:100%">বন্ধ করুন</button></div>';
@@ -2957,24 +2947,27 @@ function noPkg(back){var o=document.createElement("div");o.style.cssText="positi
  o.innerHTML='<div style="background:var(--card,#fff);color:var(--ink,#111);border-radius:16px;padding:18px;max-width:340px;width:100%;text-align:center"><div style="font-size:34px">📦</div><b style="font-size:18px">আপনার কোনো প্যাকেজ নেই</b><p style="font-size:14px;margin:8px 0 14px">পরীক্ষা দিতে যেকোনো একটি কোর্সে এনরোল করুন। একটিতে এনরোল করলেই সব ট্যাবে পরীক্ষা দেওয়া যাবে।</p><button class="primary" id="npy" style="margin:0 0 8px">প্যাকেজ নিন</button><button id="npn" style="margin:0">পরে</button></div>';
  document.body.appendChild(o);o.querySelector("#npn").onclick=function(){o.remove()};o.querySelector("#npy").onclick=function(){o.remove();S.pkgBack=back;ACT.pkg()}}
 window.noPkg=noPkg;
-var rt=ACT.rt;ACT.rt=function(d){try{if(!ADMIN()){S.tcAll=1;var e=allEx().filter(function(x){return x.key==d.k})[0];S.tcAll=0;var p=e&&pm(e.doc);if(p&&tcEnr()!=p.M){var cur=S.cur;noPkg(cur);return}}}catch(x){S.tcAll=0}return rt.apply(this,arguments)};
+var rt=ACT.rt;ACT.rt=function(d){try{if(!ADMIN()){S.tcAll=1;var e=allEx().filter(function(x){return x.key==d.k})[0];S.tcAll=0;var p=e&&pm(e.doc);if(p&&tcEnr()!=p.M&&!(tcEnr()==0&&window.pkAccess&&pkAccess())){var cur=S.cur;noPkg(cur);return}}}catch(x){S.tcAll=0}return rt.apply(this,arguments)};
 })();
 /* nb102: প্যাকেজের দাম ও পেমেন্ট (বিকাশ/নগদ/রকেট) — অ্যাডমিন অনুমোদন দিলে অ্যাকাউন্টে মেয়াদসহ প্যাকেজ চালু; শুক্রবারের মডেল টেস্ট সবার জন্য ফ্রি */
 (function(){
-var NM={3:"৩ মাসের কোর্স",6:"৬ মাসের কোর্স",12:"১ বছরের কোর্স"},TG={3:"পুরাতনদের জন্য",6:"মাঝারি প্রস্তুতির জন্য",12:"নতুনদের জন্য"},DY={3:90,6:182,12:365},CL={3:"#2b66e0",6:"#16a34a",12:"#e8590c"},IC={3:"📘",6:"📗",12:"📙"};
-window.PKP=function(){var d={3:[299,199],6:[499,399],12:[799,599]},c=(SH.cfg||{}).pkp||{};[3,6,12].forEach(function(M){if(c[M]&&+c[M][0]>0)d[M]=[+c[M][0],+c[M][1]||0]});return d};
+var NM={1:"১ মাসের কোর্স",3:"৩ মাসের কোর্স",6:"৬ মাসের কোর্স",12:"১ বছরের কোর্স"},TG={1:"অল্প খরচে শুরু করতে",3:"পুরাতনদের জন্য",6:"মাঝারি প্রস্তুতির জন্য",12:"নতুনদের জন্য"},DY={1:30,3:90,6:182,12:365},CL={1:"#7c3aed",3:"#2b66e0",6:"#16a34a",12:"#e8590c"},IC={1:"📒",3:"📘",6:"📗",12:"📙"};
+window.PKP=function(){var d={1:[99,0],3:[299,199],6:[499,399],12:[799,599]},c=(SH.cfg||{}).pkp||{};[1,3,6,12].forEach(function(M){if(c[M]&&+c[M][0]>0)d[M]=[+c[M][0],+c[M][1]||0]});return d};
 function price(M){var p=PKP()[M];return p[1]>0&&p[1]<p[0]?p[1]:p[0]}
 function fb(){return!!(window.FBON&&window.FB)}
-function act(){var a=S.appr||[],ex=S.exp||{},best=0,bt=0;[3,6,12].forEach(function(M){var id="pk"+M;if(a.indexOf(id)>=0&&(ex[id]||0)>Date.now()&&ex[id]>bt){best=M;bt=ex[id]}});return{M:best,exp:bt}}
-var tc0=window.tcEnr;window.tcEnr=function(c,v){if(!fb())return tc0(c,v);if(v!==undefined)return v;return act().M};
+function act(){var a=S.appr||[],ex=S.exp||{},best=0,bt=0;[1,3,6,12].forEach(function(M){var id="pk"+M;if(a.indexOf(id)>=0&&(ex[id]||0)>Date.now()&&ex[id]>bt){best=M;bt=ex[id]}});return{M:best,exp:bt}}
+var tc0=window.tcEnr;window.tcEnr=function(c,v){if(!fb())return tc0(c,v);if(v!==undefined)return v;var M=act().M;return M==1?3:M};
 function pend(){var L=(ls("ec_pkpend")||[]).filter(function(x){return Date.now()-x.at<15*864e5});return L}
-ACT.pkg=function(){S.cur=ACT.pkg;shell(1);var a=act(),P=PKP(),pd=pend(),h='<h1>📦 প্যাকেজ নির্বাচন</h1><p class="sub">যেকোনো একটি প্যাকেজ নিলে সব ট্যাবে (বিসিএস, প্রাথমিক, শিক্ষক নিবন্ধন, ব্যাংক ইত্যাদি) সেই কোর্সের লাইভ পরীক্ষা দিতে পারবেন। প্রতিটি পরীক্ষা ৩০ নম্বরের; মেয়াদের মধ্যে পুরো সিলেবাস শেষ।</p><div class="ban">🎁 প্রতি শুক্রবারের ২০০ নম্বরের ফুল মডেল টেস্ট সবার জন্য ফ্রি।</div>';
+ACT.pkg=function(){S.cur=ACT.pkg;shell(1);var a=act(),P=PKP(),pd=pend(),h='<h1>📦 প্যাকেজ নির্বাচন</h1><p class="sub">যেকোনো একটি প্যাকেজ নিলে সব ট্যাবে (বিসিএস, প্রাথমিক, শিক্ষক নিবন্ধন, ব্যাংক ইত্যাদি) সেই কোর্সের লাইভ পরীক্ষা দিতে পারবেন। প্রতিটি পরীক্ষা ৩০ নম্বরের; ৩ মাস, ৬ মাস ও ১ বছরের কোর্সে মেয়াদের মধ্যে পুরো সিলেবাস শেষ।</p><div class="ban">🎁 প্রতি শুক্রবারের ২০০ নম্বরের ফুল মডেল টেস্ট সবার জন্য ফ্রি।</div>';
  if(a.M)h+='<div class="card" style="border-color:#16a34a"><b>✅ আপনার প্যাকেজ: '+NM[a.M]+'</b><p class="sub" style="margin:4px 0 0">মেয়াদ শেষ: '+dfmt(new Date(a.exp+216e5).toISOString().slice(0,10))+'</p></div>';
- [3,6,12].forEach(function(M){var p=P[M],off=p[1]>0&&p[1]<p[0],pr=price(M),on=a.M==M,pp=pd.filter(function(x){return x.M==M})[0];
+ if(!a.M)CR().forEach(function(c){if(pkOld(c.id))h+='<div class="card" style="border-color:#16a34a"><b>✅ আপনার আগের কোর্স: '+esc(c.title)+'</b><p class="sub" style="margin:4px 0 0">'+((S.exp||{})[c.id]?'মেয়াদ শেষ: '+dfmt(new Date(S.exp[c.id]+216e5).toISOString().slice(0,10))+'। ':'')+'মেয়াদ পর্যন্ত সব পরীক্ষা দিতে পারবেন।</p><button class="link" data-a="crs" data-id="'+esc(c.id)+'">কোর্স খুলুন ›</button></div>'});
+ [1,3,6,12].forEach(function(M){var p=P[M],off=p[1]>0&&p[1]<p[0],pr=price(M),on=a.M==M,pp=pd.filter(function(x){return x.M==M})[0];
   h+='<div class="card" style="border-left:5px solid '+CL[M]+';position:relative">'+(M==6?'<span class="chip red" style="position:absolute;top:10px;right:10px">⭐ সবচেয়ে জনপ্রিয়</span>':'')+'<h2 style="margin:0">'+IC[M]+' '+NM[M]+'</h2><span class="chip" style="border-color:'+CL[M]+';color:'+CL[M]+';margin-top:4px">'+TG[M]+'</span>'+
-   '<p style="margin:8px 0 2px">'+(off?'<s class="sub" style="font-size:15px">৳'+bn(p[0])+'</s> ':'')+'<b style="font-size:26px;color:'+CL[M]+'">৳'+bn(pr)+'</b> <span class="sub">/ '+bn(DY[M])+' দিন</span>'+(off?' <span class="chip ok">'+bn(p[0]-pr)+' টাকা ছাড়</span>':'')+'</p><p class="sub" style="margin:0 0 8px">দিনে মাত্র ~'+bn(Math.round(pr/DY[M]*10)/10)+' টাকা</p>'+
+   '<p style="margin:8px 0 2px">'+(off?'<s class="sub" style="font-size:15px">৳'+bn(p[0])+'</s> ':'')+'<b style="font-size:26px;color:'+CL[M]+'">৳'+bn(pr)+'</b> <span class="sub">/ '+bn(DY[M])+' দিন</span>'+(off?' <span class="chip ok">'+bn(p[0]-pr)+' টাকা ছাড়</span>':'')+'</p><p class="sub" style="margin:0 0 8px">দিনে মাত্র ~'+bn(Math.round(pr/DY[M]*10)/10)+' টাকা'+(M==1?'<br>৩০ দিন ৩ মাসের কোর্সের প্রতিদিনের পরীক্ষা; পুরো সিলেবাস শেষ করতে ৩ মাস বা বেশি মেয়াদ নিন':'')+'</p>'+
    (on?'<div class="ban" style="margin:0">✅ চালু আছে</div>':pp?'<div class="ban off" style="margin:0">⏳ পেমেন্ট যাচাই চলছে (TrxID '+esc(pp.t)+')। অনুমোদন হলে নিজে থেকে চালু হবে।</div>':'<button class="primary" style="margin:0" data-a="pbuy" data-m="'+M+'">'+(a.M?'এই প্যাকেজ নিন':'কিনুন')+'</button>')+'</div>'});
  if(fb())h+='<button data-a="pref">🔄 পেমেন্ট অনুমোদন হয়েছে কিনা দেখুন</button>';
+ var oc=SH.courses.filter(function(c){return c.id!="monthly24"});if(oc.length)h+='<h2>অন্যান্য কোর্স</h2>'+oc.map(function(c){return'<div class="card"><div class="h"><span><b>'+esc(c.title)+'</b><br><small style="color:var(--mute)">'+(+c.price>0?'৳'+bn(c.price):'ফ্রি')+'</small></span><button class="link" data-a="crs" data-id="'+esc(c.id)+'">দেখুন ›</button></div></div>'}).join("");
+ if(!ADMIN())h+=myPay();
  A.innerHTML=h;window.scrollTo&&window.scrollTo(0,0)};
 ACT.pref=async function(){try{await FB.syncAll();toast(act().M?"প্যাকেজ চালু আছে।":"এখনো অনুমোদন হয়নি।")}catch(e){}ACT.pkg()};
 ACT.tcy=function(d){ACT.pbuy({m:d.m})};
@@ -2995,12 +2988,21 @@ ACT.pbs=async function(d){var M=+d.m,pr=price(M),s=(v("ps")||"").replace(/\s|-/g
   ls("ec_pkpend",pend().filter(function(x){return x.M!=M}).concat([{M:M,t:t,at:Date.now()}]));alert("পেমেন্ট জমা হয়েছে। অ্যাডমিন যাচাই করলে প্যাকেজ নিজে থেকে চালু হবে।");ACT.pkg()}catch(e){er.textContent=(FB.em?FB.em(e):"জমা দেওয়া যায়নি।")}};
 /* অ্যাডমিন: দাম নির্ধারণ */
 function pcard(){var P=PKP(),h='<div class="card" id="pkpc"><h2>💰 প্যাকেজের দাম</h2><p class="sub" style="margin:0 0 6px">নিয়মিত দাম ও অফার দাম (অফার না থাকলে ০ দিন)। পেমেন্ট নম্বর আগের মতো সেটিংস থেকে।</p>';
- [3,6,12].forEach(function(M){h+='<div class="row" style="align-items:end;gap:8px"><div style="flex:1"><label for="pk'+M+'a">'+NM[M]+' — নিয়মিত</label><input id="pk'+M+'a" type="number" value="'+P[M][0]+'"></div><div style="flex:1"><label for="pk'+M+'b">অফার</label><input id="pk'+M+'b" type="number" value="'+P[M][1]+'"></div></div>'});
+ [1,3,6,12].forEach(function(M){h+='<div class="row" style="align-items:end;gap:8px"><div style="flex:1"><label for="pk'+M+'a">'+NM[M]+' — নিয়মিত</label><input id="pk'+M+'a" type="number" value="'+P[M][0]+'"></div><div style="flex:1"><label for="pk'+M+'b">অফার</label><input id="pk'+M+'b" type="number" value="'+P[M][1]+'"></div></div>'});
  return h+'<button class="primary" data-a="pkps">দাম সংরক্ষণ</button></div>'}
-ACT.pkps=async function(){var o={};[3,6,12].forEach(function(M){o[M]=[+v("pk"+M+"a")||0,+v("pk"+M+"b")||0]});if(![3,6,12].every(function(M){return o[M][0]>0})){alert("নিয়মিত দাম দিন।");return}
+ACT.pkps=async function(){var o={};[1,3,6,12].forEach(function(M){o[M]=[+v("pk"+M+"a")||0,+v("pk"+M+"b")||0]});if(![1,3,6,12].every(function(M){return o[M][0]>0})){alert("নিয়মিত দাম দিন।");return}
  try{var c=Object.assign({},SH.cfg||{},{pkp:o});await DB.doc("cfg/main").set(c);SH.cfg=c;toast("দাম সংরক্ষিত হয়েছে।")}catch(e){alert("সংরক্ষণ করা যায়নি।")}};
+/* nb104: একটিই ব্যবস্থা — প্যাকেজ, আগের কেনা কোর্স, ফ্রি অফার বা ট্রায়াল থাকলে প্রবেশাধিকার; "কোর্স" পাতাই প্যাকেজ পাতা */
+var cr2=CR;CR=function(){var l=cr2();return S.accQ?l.concat([{id:"__acc",title:"",price:1,days:0}]):l};
+window.pkAccess=function(){if(tcEnr()>0)return true;if((S.appr||[]).some(function(id){return!/^pk\d+$/.test(id)&&pkOld(id)}))return true;var o=S.accQ;S.accQ=1;try{return enr().indexOf("__acc")>=0}catch(e){return false}finally{S.accQ=o}};
+var e2=enr;enr=function(){var l=e2();if(tcEnr()>0)SH.courses.forEach(function(c){if(l.indexOf(c.id)<0)l.push(c.id)});return l};
+courses=function(){ACT.pkg()};
+pkgCard=function(){if(ADMIN())return"";var a=act(),x=S.exp||{},L=a.M?[[NM[a.M],a.exp]]:CR().filter(function(c){return pkOld(c.id)}).map(function(c){return[c.title,x[c.id]]});
+ if(L.length)return'<div class="card" style="border-color:#1f9d55;border-width:2px"><b>✅ এক্টিভ প্যাকেজ</b>'+L.map(function(y){return'<div class="h"><span>'+esc(y[0])+(y[1]?'<br><small style="color:var(--mute)">মেয়াদ শেষ: '+dfmt(new Date(y[1]+216e5).toISOString().slice(0,10))+' · বাকি '+bn(Math.max(0,Math.ceil((y[1]-Date.now())/864e5)))+' দিন</small>':"")+'</span><button class="link" data-a="pkg">দেখুন ›</button></div>'}).join("")+'</div>';
+ var po=pend().length||(S.myo||[]).some(function(o){return o.st=="pending"});
+ return'<div class="card" style="border-color:#d9730d"><div class="h"><span><b>আপনার কোনো এক্টিভ প্যাকেজ নেই</b>'+(po?'<br><small style="color:var(--mute)">পেমেন্ট যাচাই চলছে</small>':"")+'</span><button class="primary" style="margin:0;width:auto;padding:8px 14px" data-a="pkg">প্যাকেজ নিন</button></div></div>'};
 /* পরীক্ষার অনুমতি: শুক্রবারের লাইভ মডেল টেস্ট সবার জন্য ফ্রি; প্যাকেজ বা পুরোনো পেইড কোর্স থাকলে সব পরীক্ষা; না থাকলে "আপনার কোনো প্যাকেজ নেই" */
-function oldPaid(){try{var en=enr();return CR().some(function(c){return(+c.price>0||(c.plans&&c.plans.length>0))&&en.indexOf(c.id)>=0})}catch(e){return false}}
+function oldPaid(){return pkAccess()}
 function friFree(k){k=String(k||"");if(!/^w\d+$/.test(k))return false;try{return typeof wkState!="function"||wkState(+k.slice(1))=="live"}catch(e){return true}}
 var e1=enr;enr=function(){var a=e1();if(S.pkAllow)return a.concat(["__pk"]);return a};var cr1=CR;CR=function(){var a=cr1();if(S.pkAllow)return a.concat([{id:"__pk",title:"",price:1,days:0}]);return a};
 var bg=begin;begin=function(p,m,l,neg,secs,live){var t=String(l||""),ok=friFree(live)||tcEnr()>0;
@@ -3013,7 +3015,7 @@ var a2=adm;adm=function(){a2();try{if(!ADMIN())return;var x=$("pl2")||A.querySel
 var t0=Date.now(),lt=0,run=0;
 function wait(){if(!FB.uid()||S.isAdm)return false;if((S.myo||[]).some(function(o){return o.st=="pending"}))return true;var a=S.appr||[],x=S.exp||{};
  return(ls("ec_pkpend")||[]).some(function(p){var k="pk"+p.M;return Date.now()-p.at<2592e5&&!(a.indexOf(k)>=0&&(x[k]||0)>Date.now())})}
-function nm(id){var m={pk3:"৩ মাসের কোর্স",pk6:"৬ মাসের কোর্স",pk12:"১ বছরের কোর্স"}[id];if(m)return m;try{var c=CR().filter(function(x){return x.id==id})[0];if(c)return c.title}catch(e){}return"আপনার কোর্স"}
+function nm(id){var m={pk1:"১ মাসের কোর্স",pk3:"৩ মাসের কোর্স",pk6:"৬ মাসের কোর্স",pk12:"১ বছরের কোর্স"}[id];if(m)return m;try{var c=CR().filter(function(x){return x.id==id})[0];if(c)return c.title}catch(e){}return"আপনার কোর্স"}
 function say(L){var o=$("gok");if(o)o.remove();var d=document.createElement("div");d.id="gok";d.style.cssText="position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));z-index:10001;background:#16803c;color:#fff;border-radius:14px;padding:14px 16px;font-weight:700;box-shadow:0 6px 24px rgba(0,0,0,.3)";d.textContent="🎉 "+L.map(nm).join(", ")+" চালু হয়েছে!";d.onclick=function(){d.remove()};document.body.appendChild(d);setTimeout(function(){d.remove()},12000)}
 function redraw(){var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;try{if(typeof S.cur=="function"&&(S.cur===home||S.cur===courses||S.cur===ACT.pkg||!A.querySelector("input,textarea,select")))S.cur()}catch(e){}}
 /* নতুন অনুমতি এলে (যে পথেই আসুক) একবার জানায় */
