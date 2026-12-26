@@ -238,7 +238,7 @@ async function init(){
   try{DB.doc("cfg/main").onSnapshot(function(s){SH.cfg=s.data()||{}},function(){})}catch(e){}}
 
  if(!DB&&window.SNAP){for(var k in SNAP)SH[k]=SNAP[k];if(!ls("ec_user")&&!window.FBCFG0){}
-var APP_VER=window.APP_VER=48;
+var APP_VER=window.APP_VER=49;
 try{fetch("https://raw.githubusercontent.com/shohoggonitacademy8159-afk/jec-data/main/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!(+j.v>APP_VER)||!j.url)return;if(ls("ec_updskip")==j.v)return;var d=document.createElement("div");d.style.cssText="position:fixed;left:10px;right:10px;bottom:70px;z-index:99999;background:#1565d8;color:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 4px 16px rgba(0,0,0,.3);font-size:15px";d.innerHTML='<b>নতুন আপডেট এসেছে!</b><br><span style="font-size:13px">'+((function(){try{return ADMIN()&&j.note?"🛠️ "+esc(j.note):0}catch(e){return 0}})()||"অ্যাপের নতুন সংস্করণ এসেছে। আপডেট করে নিন।")+'</span><div style="margin-top:8px;display:flex;gap:8px"><a href="'+j.url+'" target="_blank" style="background:#fff;color:#1565d8;padding:8px 14px;border-radius:10px;font-weight:700;text-decoration:none">আপডেট করুন</a><button id="updx" style="background:transparent;color:#fff;border:1px solid #fff;border-radius:10px;padding:8px 14px">পরে</button></div>';document.body.appendChild(d);document.getElementById("updx").onclick=function(){ls("ec_updskip",j.v);d.remove()}}).catch(function(){})}catch(e){}
 window.GENR=function(R){try{
 var cats=CT.map(function(c){return c[0]}),t0=new Date(Date.now()+216e5),mn=chaps("math").map(function(c){return c[0]}),bl=chaps("bl").map(function(c){return c[0]}),g1=chaps("gkbd").map(function(c){return c[0]}),g2=chaps("gkint").map(function(c){return c[0]}),en=chaps("eng").map(function(c){return c[0]});
@@ -1146,7 +1146,7 @@ ACT.cg=function(d){cg(d.k)};ACT.gh=function(){home()};
 function qb(){if(!ADMIN()){noQB();return}S.cur=qb;shell(1);A.innerHTML='<h1>প্রশ্নব্যাংক</h1><p class="sub">বিষয় বেছে অধ্যায়ের প্রশ্ন, উত্তর ও ব্যাখ্যা পড়ুন।</p><div class="card">'+TOK.map(function(k){var n=0;chaps(k).forEach(function(c){n+=c[1].length});return row("<b>"+F[k].n+"</b>",bn(chaps(k).length)+"টি টপিক · "+bn(n)+"টি প্রশ্ন",'<button class="link" data-a="qs" data-k="'+k+'">খুলুন</button>')}).join("")+'</div>'}
 function qbs(k){if(!ADMIN()){noQB();return}S.cur=function(){qbs(k)};shell(1);A.innerHTML='<div class="top"><button class="link" data-a="qb2">← প্রশ্নব্যাংক</button></div><h1>'+F[k].n+'</h1><div class="card">'+chaps(k).map(function(c,i){return row(esc(c[0]),bn(c[1].length)+"টি প্রশ্ন",'<button class="link" data-a="qc" data-k="'+k+'" data-i="'+i+'">পড়ুন</button>')}).join("")+'</div>'}
 function qbc(k,i){if(!ADMIN()){noQB();return}var c=chaps(k)[i];if(!c)return;S.cur=function(){qbc(k,i)};shell(1);var n=S.qp||20,L=c[1].slice(0,n);
- A.innerHTML='<div class="top"><button class="link" data-a="qs" data-k="'+k+'">← '+F[k].n+'</button></div><h1>'+esc(c[0])+'</h1><p class="sub">'+bn(c[1].length)+'টি প্রশ্ন। "উত্তর ও ব্যাখ্যা" চাপলে দেখা যাবে।</p>'+L.map(function(q,j){return'<div class="card"><p class="q">'+bn(j+1)+'. '+esc(q[0])+'</p>'+q[1].map(function(o,x){return'<div style="margin:4px 0"><b>'+LB[x]+'.</b> '+esc(o)+'</div>'}).join("")+'<details class="qd"><summary>উত্তর ও ব্যাখ্যা</summary><p style="margin:6px 0 0"><b style="color:var(--ok)">সঠিক: '+LB[q[2]]+'. '+esc(q[1][q[2]])+'</b><br>'+esc(q[3]||"")+'</p></details></div>'}).join("")+(c[1].length>n?'<button class="primary" data-a="qm" data-k="'+k+'" data-i="'+i+'">আরও দেখুন</button>':"")}
+ A.innerHTML='<div class="top"><button class="link" data-a="qs" data-k="'+k+'">← '+F[k].n+'</button></div><h1>'+esc(c[0])+'</h1><p class="sub">'+bn(c[1].length)+'টি প্রশ্ন। "উত্তর ও ব্যাখ্যা" চাপলে দেখা যাবে।</p>'+L.map(function(q,j){return'<div class="card"><p class="q">'+bn(j+1)+'. '+esc(q[0])+'</p>'+q[1].map(function(o,x){return'<div style="margin:4px 0"><b>'+LB[x]+'.</b> '+esc(o)+'</div>'}).join("")+'<details class="qd"><summary>উত্তর ও ব্যাখ্যা</summary><p style="margin:6px 0 0;white-space:pre-line"><b style="color:var(--ok)">সঠিক: '+LB[q[2]]+'. '+esc(q[1][q[2]])+'</b><br>'+esc(q[3]||"")+'</p></details></div>'}).join("")+(c[1].length>n?'<button class="primary" data-a="qm" data-k="'+k+'" data-i="'+i+'">আরও দেখুন</button>':"")}
 ACT.qs=function(d){S.qp=20;qbs(d.k)};ACT.qb2=function(){qb()};ACT.qc=function(d){S.qp=20;qbc(d.k,+d.i)};ACT.qm=function(d){S.qp=(S.qp||20)+20;qbc(d.k,+d.i)};
 document.head.insertAdjacentHTML("beforeend",'<style>.cat{position:relative}.lv{position:absolute;top:6px;right:6px;background:#ff3b30;color:#fff;font-size:11px;font-weight:700;border-radius:10px;padding:2px 7px;animation:pl 1.4s infinite}@keyframes pl{50%{opacity:.55}}.chip{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:1px 8px;margin:0 4px 2px 0;font-size:12.5px;color:var(--mute)}.chip.red{background:#ff3b30;border-color:#ff3b30;color:#fff;font-weight:700}.chip.ok{border-color:var(--ok);color:var(--ok)}.chip.warn{border-color:var(--bad);color:var(--bad)}.ban{border-radius:14px;padding:14px;margin-bottom:14px;text-align:center;line-height:1.7;background:color-mix(in srgb,#f5c518 38%,var(--card));border:1px solid color-mix(in srgb,#f5c518 55%,var(--line))}.ban.off{background:var(--card);border-color:var(--line);color:var(--mute)}.mg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.mg button{background:var(--card);color:var(--ink);border:1px solid var(--line);text-align:left;padding:12px;font-weight:600}.dsep{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px;margin:14px 0 8px}.dsep:before,.dsep:after{content:"";flex:1;border-top:1px solid var(--line)}</style>');
 function catName(k){var c=CT.filter(function(x){return x[0]==k})[0];return c?c[1]:"সব ট্যাব"}
@@ -2556,7 +2556,7 @@ ACT.is=async function(){var c=v("ixn")||"পূর্ববর্তী পর�
  var n=0;try{n=await packSave(L)}catch(e){alert("কিছু প্রশ্ন সেভ হয়নি।")}
  alert(bn(n)+"টি প্রশ্ন সেভ হয়েছে।");rf()};
 /* পুরনো একক ডকুমেন্টগুলো ২০০-এর প্যাকে একত্র করার বাটন */
-function total(){var t=0;(SH.questions||[]).forEach(function(x){if(x.hide)return;t+=x.pk?x.pk.length:(x.q?1:0)});return t}
+function total(){var t=0;(SH.questions||[]).forEach(function(x){if(x.hide)return;t+=x.pk?x.pk.length:(x.q?1:0)});(window.JSX||[]).forEach(function(x){t+=x.c});return t}
 function card(){var a=SH.questions||[],one=a.filter(function(x){return x&&x.q&&!x.pk}).length,pk=a.filter(function(x){return x&&x.pk}).length;
  return'<div class="card"><h2>🗄️ প্রশ্নের ডকুমেন্ট ব্যবস্থা</h2><p class="sub">মোট প্রশ্ন: <b>'+bn(total())+'</b> · ডকুমেন্ট: '+bn(a.length)+' (প্যাক '+bn(pk)+', একক '+bn(one)+')। নতুন যোগ/ইম্পোর্ট করা প্রশ্ন স্বয়ংক্রিয়ভাবে প্রতি ডকুমেন্টে ২০০টি করে জমা হয়।</p>'+''+'</div>'}
 ACT.pk200=function(){alert('নিরাপত্তার জন্য পুরনো প্রশ্ন মোছা বা একত্র করা বন্ধ রাখা হয়েছে।')};
@@ -2604,24 +2604,31 @@ var a1=adm;adm=function(){a1();try{if(!ADMIN())return;var hs=[].slice.call(A.que
 (function(){
 if(typeof QAx!="function"||!window.SH||typeof shell!="function"||!window.ACT)return;
 var PG=20;
-function exams(){var m={};(SH.questions||[]).forEach(function(x){if(!x||x.s!="jsol"||x.hide||!x.pk||!x.ch)return;var e=m[x.ch]||(m[x.ch]={name:x.ch,date:x.date||"",org:x.org||"",q:[]});if(x.date&&x.date>e.date)e.date=x.date;if(x.org&&!e.org)e.org=x.org;x.pk.forEach(function(q){if(q&&q[0])e.q.push(q)})});
- return Object.keys(m).map(function(k){return m[k]}).sort(function(a,b){return(b.date||"")<(a.date||"")?-1:(b.date||"")>(a.date||"")?1:0})}
-function jsol(){S.cur=jsol;shell(1);var t=(S.jsq||"").toLowerCase(),L=exams().filter(function(e){return!t||e.name.toLowerCase().indexOf(t)>=0});
+/* nb106: তালিকা আসে সূচি (JSX) থেকে, প্রশ্ন নামে শুধু যে পরীক্ষা খোলা হয় (jsLoad); মূল ডাটায় থাকা jsol ডকুমেন্ট সরাসরি মেলে, একই আইডি হলে মূল ডাটাই জেতে (x: বাদ দেওয়ার আইডি) */
+function exams(){var m={},L=[],W={};(window.JSX||[]).forEach(function(x){var e={k:x.f,name:x.n,date:x.d||"",org:x.o||"",c:x.c,h:x.h,q:[],x:{}};m[x.n]=e;L.push(e);for(var i in x.i)W[i]=[e,x.i[i]]});
+ (SH.questions||[]).forEach(function(x){if(!x||x.s!="jsol"||!x.pk||!x.ch)return;var w=x.id&&W[x.id];if(w&&!w[0].x[x.id]){w[0].x[x.id]=1;w[0].c-=w[1]}if(x.hide)return;var e=m[x.ch];if(!e){e=m[x.ch]={k:"~"+x.ch,name:x.ch,date:x.date||"",org:x.org||"",c:0,q:[]};L.push(e)}if(x.date&&x.date>e.date)e.date=x.date;if(x.org&&!e.org)e.org=x.org;x.pk.forEach(function(q){if(q&&q[0]){e.q.push(q);e.c++}})});
+ return L.filter(function(e){return e.c>0}).sort(function(a,b){return(b.date||"")<(a.date||"")?-1:(b.date||"")>(a.date||"")?1:0})}
+function exOf(k){return exams().filter(function(e){return e.k==k})[0]}
+function full(e){if(!e.h)return e;var a=window.jsMem&&jsMem(e.k,e.h);if(!a)return null;var q=[];a.forEach(function(d){if(!e.x[d[0]])q=q.concat(d[1])});e.q=q.concat(e.q);return e}
+function jsol(){S.cur=jsol;shell(1);
  A.innerHTML='<h1>🧩 জব সলিউশন</h1><p class="sub">হয়ে যাওয়া চাকরির পরীক্ষার প্রশ্ন, সঠিক উত্তর ও ব্যাখ্যা। পড়ুন অথবা নিজে পরীক্ষা দিন।</p><input id="jsq" placeholder="🔎 পরীক্ষার নাম খুঁজুন…" value="'+esc(S.jsq||"")+'"><div id="jsl" style="margin-top:8px"></div>';
  $("jsq").oninput=function(){S.jsq=this.value;rl()};rl();
- function rl(){var q=(S.jsq||"").toLowerCase(),R=exams().map(function(e,k){e.ix=k;return e}).filter(function(e){return!q||e.name.toLowerCase().indexOf(q)>=0});
-  $("jsl").innerHTML=R.length?'<div class="card">'+R.map(function(e){var i=e.ix;return row("<b>"+esc(e.name)+"</b>",(e.date?esc(dfmt(e.date))+" · ":"")+bn(e.q.length)+"টি প্রশ্ন",'<button class="link" data-a="jso" data-i="'+i+'">খুলুন</button>')}).join("")+'</div>':'<div class="card"><p class="sub" style="margin:0">এখনো কোনো পরীক্ষার সমাধান যোগ হয়নি। শিগগিরই আসছে।</p></div>'}}
+ function rl(){var q=(S.jsq||"").toLowerCase(),R=exams().filter(function(e){return!q||e.name.toLowerCase().indexOf(q)>=0});
+  $("jsl").innerHTML=R.length?'<div class="card">'+R.map(function(e){return row("<b>"+esc(e.name)+"</b>",(e.date?esc(dfmt(e.date))+" · ":"")+bn(e.c)+"টি প্রশ্ন",'<button class="link" data-a="jso" data-i="'+esc(e.k)+'">খুলুন</button>')}).join("")+'</div>':'<div class="card"><p class="sub" style="margin:0">'+(q?"এই নামে কোনো পরীক্ষা পাওয়া যায়নি।":window.JSX?"এখনো কোনো পরীক্ষার সমাধান যোগ হয়নি। শিগগিরই আসছে।":"পরীক্ষার তালিকা নামছে… ইন্টারনেট চালু রেখে একটু অপেক্ষা করুন।")+'</p></div>'}}
 function subs(e){var m={};e.q.forEach(function(q){var k=q[5]||"";if(k)m[k]=(m[k]||0)+1});return Object.keys(m).map(function(k){return[k,m[k]]})}
 function fq(e){var f=S.jss||"";return f?e.q.filter(function(q){return q[5]==f}):e.q}
-function jso(i){var e=exams()[i];if(!e){jsol();return}S.cur=function(){jso(i)};shell(1);var n=S.jsn||PG,Q=fq(e),L=Q.slice(0,n),ss=subs(e);
+function wait(i,e,err){A.innerHTML='<div class="top"><button class="link" data-a="jsb">← জব সলিউশন</button></div><h1>'+esc(e.name)+'</h1><div class="card" id="jsw"><p style="margin:0">'+(err?"প্রশ্ন নামানো যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।":"⏳ "+bn(e.c)+"টি প্রশ্ন নামছে…")+'</p>'+(err?'<button class="primary" data-a="jso" data-i="'+esc(i)+'" style="margin-top:10px">আবার চেষ্টা করুন</button>':"")+'</div>'}
+function jso(i){var e0=exOf(i);if(!e0){jsol();return}var me=S.cur=function(){jso(i)};shell(1);var e=full(e0);
+ if(!e){wait(i,e0);jsLoad(e0.k,e0.h).then(function(){if(S.cur===me)jso(i)},function(){if(S.cur===me)wait(i,e0,1)});return}
+ var n=S.jsn||PG,Q=fq(e),L=Q.slice(0,n),ss=subs(e);
  A.innerHTML='<div class="top"><button class="link" data-a="jsb">← জব সলিউশন</button></div><h1>'+esc(e.name)+'</h1><p class="sub">'+(e.date?esc(dfmt(e.date))+" · ":"")+bn(e.q.length)+'টি প্রশ্ন। "উত্তর ও ব্যাখ্যা" চাপলে দেখা যাবে।</p>'+
  (ss.length?'<label for="jsf">বিষয় অনুযায়ী</label><select id="jsf"><option value="">সব বিষয় ('+bn(e.q.length)+')</option>'+ss.map(function(a){return'<option value="'+esc(a[0])+'"'+(a[0]==(S.jss||"")?" selected":"")+'>'+esc(a[0])+' ('+bn(a[1])+')</option>'}).join("")+'</select>':"")+
- '<button class="primary" data-a="jsp" data-i="'+i+'" style="margin-top:8px">✍️ নিজে পরীক্ষা দিন ('+bn(Q.length)+'টি)</button>'+
- L.map(function(q,j){return'<div class="card"><p class="q">'+bn(j+1)+'. '+esc(q[0])+'</p>'+(q[5]?'<small style="color:var(--mute)">'+esc(q[5])+(q[6]?" · "+esc(q[6]):"")+'</small>':"")+(q[1]||[]).map(function(o,x){return'<div style="margin:4px 0"><b>'+LB[x]+'.</b> '+esc(o)+'</div>'}).join("")+'<details class="qd"><summary>উত্তর ও ব্যাখ্যা</summary><p style="margin:6px 0 0"><b style="color:var(--ok)">সঠিক: '+LB[q[2]]+'. '+esc((q[1]||[])[q[2]])+'</b><br>'+esc(q[3]||"এই প্রশ্নের ব্যাখ্যা শিগগিরই যোগ করা হবে।")+'</p></details></div>'}).join("")+
- (Q.length>n?'<button class="primary" data-a="jsm" data-i="'+i+'">আরও দেখুন</button>':"");
+ '<button class="primary" data-a="jsp" data-i="'+esc(i)+'" style="margin-top:8px">✍️ নিজে পরীক্ষা দিন ('+bn(Q.length)+'টি)</button>'+
+ L.map(function(q,j){return'<div class="card"><p class="q">'+bn(j+1)+'. '+esc(q[0])+'</p>'+(q[5]?'<small style="color:var(--mute)">'+esc(q[5])+(q[6]?" · "+esc(q[6]):"")+'</small>':"")+(q[1]||[]).map(function(o,x){return'<div style="margin:4px 0"><b>'+LB[x]+'.</b> '+esc(o)+'</div>'}).join("")+'<details class="qd"><summary>উত্তর ও ব্যাখ্যা</summary><p style="margin:6px 0 0;white-space:pre-line"><b style="color:var(--ok)">সঠিক: '+LB[q[2]]+'. '+esc((q[1]||[])[q[2]])+'</b><br>'+esc(q[3]||"এই প্রশ্নের ব্যাখ্যা শিগগিরই যোগ করা হবে।")+'</p></details></div>'}).join("")+
+ (Q.length>n?'<button class="primary" data-a="jsm" data-i="'+esc(i)+'">আরও দেখুন</button>':"");
  var f=$("jsf");if(f)f.onchange=function(){S.jss=this.value;S.jsn=PG;jso(i)}}
-ACT.jsol=jsol;ACT.jsb=function(){S.jsn=PG;S.jss="";jsol()};ACT.jso=function(d){S.jsn=PG;S.jss="";jso(+d.i)};ACT.jsm=function(d){S.jsn=(S.jsn||PG)+PG;jso(+d.i)};
-ACT.jsp=function(d){var e=exams()[+d.i];if(!e)return;var Q=fq(e);begin(Q.map(function(q){return q.slice(0,4)}),Q.length,"জব সলিউশন · "+e.name,0.25,Math.max(600,Q.length*60))};
+ACT.jsol=jsol;ACT.jsb=function(){S.jsn=PG;S.jss="";jsol()};ACT.jso=function(d){S.jsn=PG;S.jss="";jso(d.i)};ACT.jsm=function(d){S.jsn=(S.jsn||PG)+PG;jso(d.i)};
+ACT.jsp=function(d){var e=exOf(d.i);e=e&&full(e);if(!e){jso(d.i);return}var Q=fq(e);begin(Q.map(function(q){return q.slice(0,4)}),Q.length,"জব সলিউশন · "+e.name,0.25,Math.max(600,Q.length*60))};
 var q0=QAx;QAx=function(){var a=q0();a.push(["jsol","🧩","জব সলিউশন","পরীক্ষার প্রশ্ন ও সমাধান","#7048e8"]);return a};
 var g0=ACT.go;ACT.go=function(d){if(d&&d.f=="jsol")return jsol();return g0(d)};
 var a0=ACT.qa;ACT.qa=function(d){if(d&&d.f=="jsol")return jsol();return a0(d)};
@@ -2657,25 +2664,35 @@ var FC={},CM=null;
 function hs(t){var h=2166136261;for(var i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(16)+"-"+t.length}
 function use(m){var all=[],xp={},sn={},i,k,o;for(i=0;i<m.f.length;i++){o=FC[m.f[i]];if(!o)return false;(o.d.docs||[]).forEach(function(x){if(x&&x.id&&!sn[x.id]){sn[x.id]=1;all.push(x)}})}
  for(i=0;i<m.x.length;i++){o=FC[m.x[i]];if(!o)return false;if(o.d.dl&&o.d.dl.s)window.DLS=o.d.dl;o=o.d.p||{};for(k in o)xp[k]=o[k]}
+ if(m.j){o=FC[m.j];if(!o)return false;window.JSX=o.d.js||[]}
  XQ=all;XP=xp;refresh();return true}
 function loadC(){return idb().then(function(db){return new Promise(function(ok){var st=db.transaction("kv","readonly").objectStore("kv"),rq=st.get("qm");rq.onerror=function(){ok()};rq.onsuccess=function(){var m=rq.result;if(!m||!m.f){ok();return}
- var L=m.f.concat(m.x),n=L.length;if(!n){ok();return}L.forEach(function(k){var r=st.get("qf/"+k);r.onsuccess=function(){if(r.result)FC[k]=r.result;if(!--n){if(use(m))CM=m;ok()}};r.onerror=function(){if(!--n)ok()}})}})}).catch(function(){})}
+ var L=m.f.concat(m.x,m.j||[]),n=L.length;if(!n){ok();return}L.forEach(function(k){var r=st.get("qf/"+k);r.onsuccess=function(){if(r.result)FC[k]=r.result;if(!--n){if(use(m))CM=m;ok()}};r.onerror=function(){if(!--n)ok()}})}})}).catch(function(){})}
 function saveC(m,ch){return idb().then(function(db){return new Promise(function(ok,no){var tx=db.transaction("kv","readwrite"),st=tx.objectStore("kv"),keep={};
- m.f.concat(m.x).forEach(function(k){keep["qf/"+k]=1});ch.forEach(function(k){st.put(FC[k],"qf/"+k)});st.put(m,"qm");st.delete("xp");
+ m.f.concat(m.x,m.j||[]).forEach(function(k){keep["qf/"+k]=1});ch.forEach(function(k){st.put(FC[k],"qf/"+k)});st.put(m,"qm");st.delete("xp");
  var kr=st.getAllKeys();kr.onsuccess=function(){(kr.result||[]).forEach(function(k){if(String(k).indexOf("qf/")==0&&!keep[k])st.delete(k)})};
  tx.oncomplete=function(){ok(1)};tx.onerror=tx.onabort=function(){no(tx.error)}})})}
 var busy=0;
 async function sync(){if(busy)return;busy=1;try{
  var r=await fetch(B+"manifest.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;var j=await r.json();if(!j||!j.files)return;
- var uq=function(a){return a.filter(function(x,i){return a.indexOf(x)==i})},m={v:j.v,f:uq(j.files.concat(j.files5||[])),x:uq(j.xpf||[])},H=j.h&&j.hv===j.v?j.h:null,L=m.f.concat(m.x);
+ var uq=function(a){return a.filter(function(x,i){return a.indexOf(x)==i})},m={v:j.v,f:uq(j.files.concat(j.files5||[])),x:uq(j.xpf||[])},H=j.h&&j.hv===j.v?j.h:null;if(j.js){m.j=j.js;m.f=m.f.filter(function(n){return!/^jsol/.test(n)})}var L=m.f.concat(m.x,m.j||[]);
  var need=L.filter(function(n){return!FC[n]||(H?FC[n].h!==H[n]:!CM||CM.v!==j.v)});
- if(CM&&CM.v===j.v&&!need.length)return;
+ if(CM&&CM.v===j.v&&CM.j===m.j&&!need.length)return;
  var got=await Promise.all(need.map(function(n){return fetch(B+n+"?t="+Date.now(),{cache:"no-store"}).then(function(f){return f.ok?f.text():null}).then(function(t){return t==null?null:{h:hs(t),d:JSON.parse(t)}})}));
  if(got.some(function(g){return!g}))return;
  need.forEach(function(n,i){FC[n]=got[i]});
- if(!use(m))return;CM=m;
+ if(!use(m))return;CM=m;if(m.j)Object.keys(FC).forEach(function(k){if(/^jsol/.test(k))delete FC[k]});
  try{await saveC(m,need);["ec_xq","ec_xqv","ec_xpv"].forEach(function(k){localStorage.removeItem(k)})}catch(e){}
  }catch(e){}finally{busy=0}}
+/* nb106: একটি পরীক্ষার প্রশ্ন — মেমোরি → ফোনে জমা (IndexedDB js/…) → নেট; নেট না থাকলে আগের জমা কপি */
+var JM={},JO=[];
+function jput(f,o){JM[f]=o;JO=JO.filter(function(x){return x!=f});JO.push(f);while(JO.length>3)delete JM[JO.shift()]}
+window.jsMem=function(f,h){var o=JM[f];return o&&(o.h===h||o.t===h)?o.q:null};
+function jget(f){return idb().then(function(db){return new Promise(function(ok){var r=db.transaction("kv","readonly").objectStore("kv").get("js/"+f);r.onsuccess=function(){ok(r.result||null)};r.onerror=function(){ok(null)}})}).catch(function(){return null})}
+window.jsLoad=async function(f,h){var c=await jget(f);if(c&&c.h===h){jput(f,c);return}
+ try{var r=await fetch(B+"js/"+f+".json?h="+h,{cache:"no-store"});if(!r.ok)throw 0;var t=await r.text(),o={h:hs(t),q:JSON.parse(t).q};if(!o.q||!o.q.length)throw 0;
+  idb().then(function(db){db.transaction("kv","readwrite").objectStore("kv").put(o,"js/"+f)}).catch(function(){});jput(f,{h:o.h,q:o.q,t:h})}
+ catch(e){if(!c)throw e;jput(f,{h:c.h,q:c.q,t:h})}};
 loadC().then(sync,sync);
 })();
 /* nb90: সাম্প্রতিক তথ্য (current affairs) প্রশ্ন সম্পাদনা — অ্যাডমিন; ২–৫ অপশন, তারিখ ও ব্যাখ্যাসহ */
