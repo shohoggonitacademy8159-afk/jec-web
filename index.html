@@ -238,7 +238,7 @@ async function init(){
   try{DB.doc("cfg/main").onSnapshot(function(s){SH.cfg=s.data()||{}},function(){})}catch(e){}}
 
  if(!DB&&window.SNAP){for(var k in SNAP)SH[k]=SNAP[k];if(!ls("ec_user")&&!window.FBCFG0){}
-var APP_VER=window.APP_VER=53;
+var APP_VER=window.APP_VER=54;
 try{fetch("https://raw.githubusercontent.com/shohoggonitacademy8159-afk/jec-data/main/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!(+j.v>APP_VER)||!j.url)return;if(ls("ec_updskip")==j.v)return;var d=document.createElement("div");d.style.cssText="position:fixed;left:10px;right:10px;bottom:70px;z-index:99999;background:#1565d8;color:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 4px 16px rgba(0,0,0,.3);font-size:15px";d.innerHTML='<b>নতুন আপডেট এসেছে!</b><br><span style="font-size:13px">'+((function(){try{return ADMIN()&&j.note?"🛠️ "+esc(j.note):0}catch(e){return 0}})()||"অ্যাপের নতুন সংস্করণ এসেছে। আপডেট করে নিন।")+'</span><div style="margin-top:8px;display:flex;gap:8px"><a href="'+j.url+'" target="_blank" style="background:#fff;color:#1565d8;padding:8px 14px;border-radius:10px;font-weight:700;text-decoration:none">আপডেট করুন</a><button id="updx" style="background:transparent;color:#fff;border:1px solid #fff;border-radius:10px;padding:8px 14px">পরে</button></div>';document.body.appendChild(d);document.getElementById("updx").onclick=function(){ls("ec_updskip",j.v);d.remove()}}).catch(function(){})}catch(e){}
 window.GENR=function(R){try{
 var cats=CT.map(function(c){return c[0]}),t0=new Date(Date.now()+216e5),mn=chaps("math").map(function(c){return c[0]}),bl=chaps("bl").map(function(c){return c[0]}),g1=chaps("gkbd").map(function(c){return c[0]}),g2=chaps("gkint").map(function(c){return c[0]}),en=chaps("eng").map(function(c){return c[0]});
@@ -2475,7 +2475,7 @@ var r1=routine;routine=function(k){r1(k);try{var s=$("rcf");if(!A||!s)return;var
 var g1=cg;cg=function(k){g1(k);try{if(!A)return;var tp=A.querySelector(".top");(tp||{insertAdjacentHTML:function(a,b){A.insertAdjacentHTML("afterbegin",b)}}).insertAdjacentHTML("afterend",ctabs("g",k,false));fit()}catch(e){}};
 function exh(e){var sj=[],sy=[];(e.syll||[]).forEach(function(t){var n=(F[t.s]&&F[t.s].n)||t.s;if(sj.indexOf(n)<0)sj.push(n);sy.push(t.ch?n+": "+t.ch:n)});
  var h='<div class="exh"><div><span class="k">শ্রেণি:</span> '+esc(catName(e.cat))+'</div><div><span class="k">বিষয়:</span> '+esc(sj.join(", "))+'</div>';
- if(/রিভিশন/.test(e.title||""))h+='<details class="sylx"><summary><span><span class="k">সিলেবাস</span> (দেখতে চাপুন)</span></summary><div class="sb">'+sy.map(function(x){return'<div>'+esc(x)+'</div>'}).join("")+'</div></details>';
+ if(/রিভিশন|ফুল মডেল/.test(e.title||""))h+='<details class="sylx"><summary><span><span class="k">সিলেবাস</span> (দেখতে চাপুন)</span></summary><div class="sb">'+sy.map(function(x){return'<div>'+esc(x)+'</div>'}).join("")+'</div></details>';
  else h+='<div><span class="k">সিলেবাস:</span> '+sy.map(esc).join(" · ")+'</div>';
  return h+'</div>'}
 var c1=exCard;exCard=function(e,noCat){var h=c1(e,noCat);try{h=h.replace(/<div style="margin-bottom:8px"><span class="sub">বিষয়: <\/span>[\s\S]*?<\/div>/,exh(e)).replace('<span class="chip red">🔴 লাইভ</span>','<span class="lvb">LIVE</span>')}catch(x){}return h};
@@ -2873,7 +2873,8 @@ try{fetch(U+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json(
 })();
 /* nb98: ট্যাবভিত্তিক সিলেবাস রুটিন (বিসিএস, নন-ক্যাডার, প্রাথমিক, শিক্ষক নিবন্ধন, ব্যাংক, ১১-২০ গ্রেড, অন্যান্য) */
 (function(){
-var DUR=[[3,"৩ মাস",1],[6,"৬ মাস",2],[12,"১ বছর",3]];
+var DUR=[[3,"৩ মাস",1],[6,"৬ মাস",2],[12,"১ বছর",3],[7,"ফুল মডেল টেস্ট",7],[1,"ডেইলি কুইজ",1]]; /* 7 = সাপ্তাহিক ফুল মডেল, 1 = প্রতিদিনের কুইজ */
+function dn(D){return D[0]==7||D[0]==1?D[1]:D[1]+"ের কোর্স"}
 var PF=[
 ["bcs","বিসিএস প্রিলি",100,[60,90],"অতি কঠিন",[["bl",8],["bs",7],["eng",8],["engl",7],["gkbd",20],["gkint",12],["sci",8],["it",8],["math",10],["men",8]],"৫০তম বিসিএস বণ্টন (২০০ নম্বর): বাংলা ৩০, ইংরেজি ৩০, বাংলাদেশ ২৫, আন্তর্জাতিক ২৫, ভূগোল ১০, বিজ্ঞান ১৫, কম্পিউটার ১৫, গণিত ২০, মানসিক দক্ষতা ১৫, নৈতিকতা ১৫"],
 ["noncad","নন-ক্যাডার",100,[50,75],"কঠিন",[["bl",15],["bs",10],["eng",25],["gkbd",13],["gkint",12],["math",15],["sci",5],["men",5]],"বাংলা ২৫, ইংরেজি ২৫, সাধারণ জ্ঞান ২৫, গণিত ও মানসিক দক্ষতা ২৫"],
@@ -2905,9 +2906,9 @@ function pubd(c,M){return(SH.routines||[]).filter(function(r){return(r.id||"").i
 function legacy(){return(SH.routines||[]).filter(function(r){return/^plan\d+-/.test(r.id||"")})}
 async function clear(c,M){var L=(SH.routines||[]).filter(function(r){var i=r.id||"";if(r.vr)return false;return c?(M?i.indexOf(pid(c,M))==0:i.indexOf("pl-"+c+"-")==0):i.indexOf("pl-")==0});for(var i=0;i<L.length;i++)await DB.doc("routines/"+L[i].id).delete()}
 /* nb106: ঘুরে ঘুরে চলা কোর্স রুটিন — cfg/main.rp = {cat:{q:[["s|অধ্যায়",…],…],M:{"3":[{f:শুরু,n:চক্র,q:ক্রমের নম্বর}],…}}}; পরীক্ষার তালিকা ফোনেই তৈরি হয়। চক্র সব সময় পূর্ণ, তাই যেদিনই শুরু করুন মেয়াদের মধ্যে পুরো সিলেবাস ঘুরে আসে */
-var CYN={3:4,6:2,12:1};
+var CYN={3:4,6:2,12:1,7:4,1:4};
 function dc(M){return DUR.filter(function(x){return x[0]==M})[0]}
-function SN(M){return{3:90,6:91,12:121}[M]} /* ৯০, ১৮২ ও ৩৬৩ দিন: প্যাকেজের মেয়াদের ভেতরে পুরো চক্র */
+function SN(M){return{3:90,6:91,12:121,7:13,1:91}[M]} /* ৯০, ১৮২ ও ৩৬৩ দিন: প্যাকেজের মেয়াদের ভেতরে পুরো চক্র */
 function span(M){return SN(M)*dc(M)[2]}
 function dd(a,b){return Math.round((Date.parse(b)-Date.parse(a))/864e5)}
 function rp(){return(SH.cfg||{}).rp||{}}
@@ -2924,7 +2925,14 @@ function sjp(q,M){var W=SJC.get(q);if(!W)SJC.set(q,W={});if(W[M])return W[M];var
  var i={},o=[],last="";K.forEach(function(k){i[k]=0});
  while(o.length<Sm){var c=null,v=1e9;K.forEach(function(k){if(i[k]>=n[k])return;var x=(i[k]+1)/n[k]+(k==last?1:0);if(x<v){v=x;c=k}});var L=G[c].length,a=Math.floor(i[c]*L/n[c]),z=Math.max(a+1,Math.floor((i[c]+1)*L/n[c]));o.push([c,G[c].slice(a,z)]);i[c]++;last=c}
  return W[M]={o:o,G:G,K:K,Sm:Sm}}
-function mk(cat,M,q,e,cyc,date){if(cat!="subj")return mk0(cat,M,q,e,cyc,date);var r=mk0(cat,M,q,e,cyc,date),p=sjp(q,M),k,L;
+/* ফুল মডেল: পরীক্ষার আসল বিষয়-বণ্টন মেনে সব বিষয় থেকে; কুইজ: এক দিনে একটি বিষয় */
+var GRC=new WeakMap();
+function grp(q){var g=GRC.get(q);if(g)return g;g={K:[],G:{}};q.forEach(function(t){var i=t.indexOf("|"),k=t.slice(0,i);if(!g.G[k]){g.G[k]=[];g.K.push(k)}g.G[k].push({s:k,ch:t.slice(i+1)})});GRC.set(q,g);return g}
+function mk7(cat,q,x,date){var P=pf(cat),g=grp(q),sy=[],hp=Math.round((P[3][0]+P[3][1])/10)*5;P[5].forEach(function(w){var L=g.G[w[0]];if(!L)return;var n=Math.min(L.length,Math.max(1,Math.round(w[1]*40/P[2])));for(var i=0;i<n;i++)sy.push(L[(x*n+i)%L.length])});
+ return{date:date,title:P[1]+" · ফুল মডেল টেস্ট "+bn(x+1),marks:P[2],syll:sy,hp:hp,note:P[6]+"। কঠিনতা: "+lvl(hp)}}
+function mk1(cat,q,x,date){var P=pf(cat),g=grp(q),k=g.K[x%g.K.length],L=g.G[k],r=Math.floor(x/g.K.length),n=Math.min(3,L.length),sy=[];for(var i=0;i<n;i++)sy.push(L[(r*n+i)%L.length]);
+ return{date:date,title:P[1]+" · ডেইলি কুইজ "+bn(x+1)+" · "+((F[k]&&F[k].n)||k),marks:20,syll:sy,hp:P[3][0],note:"কঠিনতা: "+lvl(P[3][0])}}
+function mk(cat,M,q,e,cyc,date){if(M==7)return mk7(cat,q,cyc*SN(7)+e,date);if(M==1)return mk1(cat,q,cyc*SN(1)+e,date);if(cat!="subj")return mk0(cat,M,q,e,cyc,date);var r=mk0(cat,M,q,e,cyc,date),p=sjp(q,M),k,L;
  if(e<p.Sm){k=p.o[e][0];L=p.o[e][1]}else{var j=e-p.Sm+cyc*(SN(M)-p.Sm),g;k=p.K[j%p.K.length];g=p.G[k];L=[];for(var i=0;i<Math.min(6,g.length);i++)L.push(g[(j+Math.floor(i*g.length/Math.min(6,g.length)))%g.length])}
  r.syll=L.map(function(t){return{s:k,ch:t.slice(t.indexOf("|")+1)}});r.title+=" · "+((F[k]&&F[k].n)||k);if(e>=p.Sm)r.note=r.note.replace("পুরো সিলেবাস থেকে মিশ্র","একটি বিষয়ের পুরো সিলেবাস থেকে");return r}
 function mk0(cat,M,q,e,cyc,date){var P=pf(cat),S=SN(M),rv=Math.max(2,Math.round(S*0.1)),Sm=S-rv,N=q.length,rev=e>=Sm,sy=[],ob=function(t){var i=t.indexOf("|");return{s:t.slice(0,i),ch:t.slice(i+1)}};
@@ -2944,8 +2952,13 @@ function vdocs(){var R=rp(),k=tdy()+JSON.stringify(R);if(VM.k===k)return VM.v;va
   set:function(x){x=(x||[]).filter(function(y){return!(y&&y.vr)});if(D.set)D.set.call(SH,x);else raw=x}})})();
 /* একটি কোর্সের রুটিন কবে শেষ */
 function endOf(c,M){var e="";(SH.routines||[]).forEach(function(R){if(!R.vr&&(R.id||"").indexOf(pid(c,M))==0)(R.items||[]).forEach(function(t){if(t.date>e)e=t.date})});segs(c,M).forEach(function(g){var x=segEnd(g,M);if(x>e)e=x});return e}
-window.RTENDS=function(){var o=[];PF.forEach(function(P){DUR.forEach(function(D){var e=endOf(P[0],D[0]);o.push({c:P[0],M:D[0],n:P[1]+", "+D[1]+"ের কোর্স",e:e,left:e?dd(tdy(),e):null})})});var f=(SH.cfg||{}).df;o.push({c:"df",n:"আজকের ফ্রি পরীক্ষা",e:f&&+f.on===1?f.to:"",left:f&&+f.on===1?dd(tdy(),f.to):null});return o};
+window.RTENDS=function(){var o=[];PF.forEach(function(P){DUR.forEach(function(D){var e=endOf(P[0],D[0]);o.push({c:P[0],M:D[0],n:P[1]+", "+dn(D),e:e,left:e?dd(tdy(),e):null})})});var f=(SH.cfg||{}).df;o.push({c:"df",n:"আজকের ফ্রি পরীক্ষা",e:f&&+f.on===1?f.to:"",left:f&&+f.on===1?dd(tdy(),f.to):null});return o};
 window.RTROLL=function(c,M){var g=segs(c,M);return g.length?segEnd(g[g.length-1],M):""};
+window.TK={dur:DUR,name:dn,end:endOf,span:span,cyc:CYN,add:addD,
+ start:function(c,M){var a=segs(c,M),t=tdy(),f="";a.forEach(function(g){if(segEnd(g,M)>=t&&(!f||g.f<f))f=g.f});return f},
+ pub:async function(c,M,f,n){var R=JSON.parse(JSON.stringify(rp())),x=R[c]=R[c]||{q:[],M:{}},q=SEQ(c),js=JSON.stringify(q);if(!q.length)throw{message:"এই ট্যাবে প্রশ্ন নেই"};var qi=x.q.findIndex(function(y){return JSON.stringify(y)==js});if(qi<0){x.q.push(q);qi=x.q.length-1}
+  var g=x.M[M]=x.M[M]||[],l=g[g.length-1];if(l&&l.q==qi&&addD(segEnd(l,M),1)==f)l.n+=n;else g.push({f:f,n:n,q:qi});await saveRp(R)},
+ del:async function(c,M){await clear(c,M);var R=JSON.parse(JSON.stringify(rp()));if(R[c]&&R[c].M){delete R[c].M[M];await saveRp(R)}}};
 async function saveRp(R){var c=Object.assign({},SH.cfg||{},{rp:R});await DB.doc("cfg/main").set(c);SH.cfg=c}
 /* L=[[cat,M],…]: চলমান রুটিন অক্ষত রেখে তার পর থেকে এক বছর যোগ */
 function extend(L){var R=JSON.parse(JSON.stringify(rp())),t1=addD(tdy(),1),n=0;L.forEach(function(p){var c=p[0],M=p[1],e=endOf(c,M),f=e&&e>=t1?addD(e,1):t1;if(e&&dd(tdy(),e)>330)return;
@@ -2959,13 +2972,13 @@ function doExt(L,msg){if(!ADMIN()||!DB)return;var x=extend(L);if(!x.n){alert("�
 function every(c){var L=[];PF.forEach(function(P){if(!c||P[0]==c)DUR.forEach(function(D){L.push([P[0],D[0]])})});return L}
 function lc(l){return l==null?"var(--mute)":l<0||l<=7?"var(--bad)":l<=30?"#d9730d":"var(--ok)"}
 function lt(x){return x.left==null?"প্রকাশ নেই":x.left<0?"শেষ হয়ে গেছে":"আর "+bn(x.left)+" দিন"}
-function card(){var E=RTENDS(),h='<div class="card" id="pl2"><h2>📅 কোর্স রুটিন — সারা বছর চলমান</h2><p class="sub">৩ মাসের কোর্সে প্রতিদিন, ৬ মাসে একদিন পরপর, ১ বছরে প্রতি ৩ দিনে একটি ৩০ নম্বরের পরীক্ষা। এক বছরে ৩ মাসের রুটিন ৪ বার ও ৬ মাসের রুটিন ২ বার পরপর চলে, তাই যেদিনই কেউ কিনুক, নিজের মেয়াদে পুরো সিলেবাস পাবে।</p><button class="primary" data-a="rpall">📢 সব কোর্স এক বছরের জন্য প্রকাশ / বাড়ান</button>';
+function card(){var E=RTENDS(),h='<div class="card" id="pl2"><h2>📅 কোর্স রুটিন — সারা বছর চলমান</h2><p class="sub">৩ মাসের কোর্সে প্রতিদিন, ৬ মাসে একদিন পরপর, ১ বছরে প্রতি ৩ দিনে একটি ৩০ নম্বরের পরীক্ষা। এক বছরে ৩ মাসের রুটিন ৪ বার ও ৬ মাসের রুটিন ২ বার পরপর চলে, তাই যেদিনই কেউ কিনুক, নিজের মেয়াদে পুরো সিলেবাস পাবে। ফুল মডেল টেস্ট সপ্তাহে একটি, ডেইলি কুইজ প্রতিদিন ২০ নম্বরের। আলাদা তারিখে প্রকাশ করতে হোমের ট্যাব খুলে কোর্সটিতে চাপুন।</p><button class="primary" data-a="rpall">📢 সব কোর্স এক বছরের জন্য প্রকাশ / বাড়ান</button>';
  if(legacy().length)h+='<div style="padding:8px;border:1px solid #c60;border-radius:8px;margin:8px 0"><b>⚠️ আগের "সব ট্যাবের জন্য এক রুটিন" প্রকাশিত আছে।</b> এটি সব ট্যাবে দেখায়। <button data-a="plleg">পুরনোটি সরান</button></div>';
  PF.forEach(function(P){var L=E.filter(function(x){return x.c==P[0]});h+='<div style="padding:10px 0;border-top:1px solid var(--line)"><b>'+P[1]+'</b> <span class="chip">'+P[4]+' মানের প্রশ্ন</span>'+L.map(function(x){return'<div class="h" style="padding:4px 0"><span>'+dc(x.M)[1]+(x.e?' <small style="color:var(--mute)">'+dfmt(x.e)+' পর্যন্ত</small>':'')+'</span><b style="color:'+lc(x.left)+';font-size:14px">'+lt(x)+'</b></div>'}).join("")+'<div class="row" style="gap:8px">'+(L.every(function(x){return x.left!=null&&x.left>330})?'<span style="color:var(--ok);font-weight:700;flex:1">✅ প্রকাশ করা আছে</span>':'<button data-a="rpc" data-c="'+P[0]+'">'+(L.some(function(x){return x.left!=null&&x.left>=0})?"এক বছর বাড়ান":"📢 এক বছরের জন্য প্রকাশ করুন")+'</button>')+'<button data-a="plx2" data-c="'+P[0]+'">রুটিন সরান</button></div></div>'});
  return h+'<button style="margin-top:10px" data-a="plnone2">সব ট্যাবের রুটিন সরান</button></div>'}
 function re(){setTimeout(adm,700)}
-ACT.rpall=function(){doExt(every(),"সব ট্যাবের ৩ মাস, ৬ মাস ও ১ বছরের কোর্সের রুটিন এক বছরের জন্য প্রকাশ করবেন?")};
-ACT.rpc=function(d){doExt(every(d.c),pf(d.c)[1]+" ট্যাবের তিনটি কোর্সের রুটিন এক বছরের জন্য প্রকাশ করবেন?")};
+ACT.rpall=function(){doExt(every(),"সব ট্যাবের সব কোর্সের (৩ মাস, ৬ মাস, ১ বছর, ফুল মডেল টেস্ট, ডেইলি কুইজ) রুটিন এক বছরের জন্য প্রকাশ করবেন?")};
+ACT.rpc=function(d){doExt(every(d.c),pf(d.c)[1]+" ট্যাবের সব কোর্সের রুটিন এক বছরের জন্য প্রকাশ করবেন?")};
 ACT.rpdue=function(){doExt(RTENDS().filter(function(x){return x.c!="df"&&x.left!=null&&x.left<=30}).map(function(x){return[x.c,x.M]}),"যেসব রুটিনের সময় শেষ হয়ে আসছে, সেগুলো এক বছর বাড়াবেন?")};
 async function drop(c){await clear(c);var R=JSON.parse(JSON.stringify(rp()));if(c)delete R[c];else R={};await saveRp(R)}
 ACT.plx2=function(d){ask(pf(d.c)[1]+" ট্যাবের সব কোর্স রুটিন সরিয়ে নেবেন? এই ট্যাবের প্যাকেজ-ক্রেতারা আর পরীক্ষা পাবেন না।",async function(){try{await drop(d.c);toast("সরানো হয়েছে।")}catch(e){alert("সরানো যায়নি।")}re()})};
@@ -3006,7 +3019,7 @@ function pm(id){var m=/^pl-(.+)-(\d+)-\d{4}-\d\dr?$/.exec(id||"");return m?{c:m[
 (function(){try{if(ls("ec_tc")==null){for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf("ec_tc_")==0){var v=+ls(k);if(v){ls("ec_tc",v);break}}}}}catch(e){}})();
 window.tcEnr=function(c,v){if(v!==undefined){ls("ec_tc",v||null);return v}return+(ls("ec_tc")||0)};
 var ae=allEx;S.tcAll=0;
-allEx=function(){var o=ae(),M=tcEnr();if(S.tcAll||!M)return o;return o.filter(function(e){var p=pm(e.doc);return!p||p.M==M})};
+allEx=function(){var o=ae(),M=tcEnr();if(!S.tcOnly)return o;return o.filter(function(e){var p=pm(e.doc);return!p||(p.M!=1&&(!M||p.M==M||p.M==7))})};window.PMID=pm;
 var ql=window.qLock;if(ql)window.qLock=function(k){S.tcAll=1;try{return ql(k)}finally{S.tcAll=0}};
 function its(c,M){var o=[];(SH.routines||[]).forEach(function(R){var p=pm(R.id);if(p&&p.c==c&&p.M==M)(R.items||[]).forEach(function(it){o.push(it)})});return o.sort(function(a,b){return a.date<b.date?-1:1})}
 function cd(M){return CD.filter(function(x){return x[0]==M})[0]}
@@ -3034,54 +3047,67 @@ function noPkg(back){var o=document.createElement("div");o.style.cssText="positi
  o.innerHTML='<div style="background:var(--card,#fff);color:var(--ink,#111);border-radius:16px;padding:18px;max-width:340px;width:100%;text-align:center"><div style="font-size:34px">📦</div><b style="font-size:18px">আপনার কোনো প্যাকেজ নেই</b><p style="font-size:14px;margin:8px 0 14px">পরীক্ষা দিতে যেকোনো একটি কোর্সে এনরোল করুন। একটিতে এনরোল করলেই সব ট্যাবে পরীক্ষা দেওয়া যাবে।</p><button class="primary" id="npy" style="margin:0 0 8px">প্যাকেজ নিন</button><button id="npn" style="margin:0">পরে</button></div>';
  document.body.appendChild(o);o.querySelector("#npn").onclick=function(){o.remove()};o.querySelector("#npy").onclick=function(){o.remove();S.pkgBack=back;ACT.pkg()}}
 window.noPkg=noPkg;
-var rt=ACT.rt;ACT.rt=function(d){try{if(!ADMIN()){S.tcAll=1;var e=allEx().filter(function(x){return x.key==d.k})[0];S.tcAll=0;var p=e&&pm(e.doc);if(p&&tcEnr()!=p.M&&!(tcEnr()==0&&window.pkAccess&&pkAccess())){var cur=S.cur;noPkg(cur);return}}}catch(x){S.tcAll=0}return rt.apply(this,arguments)};
+var rt=ACT.rt;ACT.rt=function(d){try{if(!ADMIN()){S.tcAll=1;var e=allEx().filter(function(x){return x.key==d.k})[0];S.tcAll=0;if(e&&e.date<=tdy()&&!(window.pkAccess&&pkAccess())){window.noPkg(S.cur);return}}}catch(x){S.tcAll=0}return rt.apply(this,arguments)};
 })();
 /* nb102: প্যাকেজের দাম ও পেমেন্ট (বিকাশ/নগদ/রকেট) — অ্যাডমিন অনুমোদন দিলে অ্যাকাউন্টে মেয়াদসহ প্যাকেজ চালু; শুক্রবারের মডেল টেস্ট সবার জন্য ফ্রি */
 (function(){
-var NM={1:"১ মাসের কোর্স",3:"৩ মাসের কোর্স",6:"৬ মাসের কোর্স",12:"১ বছরের কোর্স"},TG={1:"অল্প খরচে শুরু করতে",3:"পুরাতনদের জন্য",6:"মাঝারি প্রস্তুতির জন্য",12:"নতুনদের জন্য"},DY={1:30,3:90,6:182,12:365},CL={1:"#7c3aed",3:"#2b66e0",6:"#16a34a",12:"#e8590c"},IC={1:"📒",3:"📘",6:"📗",12:"📙"};
-window.PKP=function(){var d={1:[99,0],3:[299,199],6:[499,399],12:[799,599]},c=(SH.cfg||{}).pkp||{};[1,3,6,12].forEach(function(M){if(c[M]&&+c[M][0]>0)d[M]=[+c[M][0],+c[M][1]||0]});return d};
+var KS=["1","3","6","12","24","36"],KC=KS.map(function(k){return k+"c"}),KA=KS.concat(KC),MN={1:"১ মাস",3:"৩ মাস",6:"৬ মাস",12:"১ বছর",24:"২ বছর",36:"৩ বছর"},PT={1:"মাসিক প্যাকেজ",3:"ত্রৈমাসিক প্যাকেজ",6:"ষাণ্মাসিক প্যাকেজ",12:"বার্ষিক প্যাকেজ",24:"২ বছর মেয়াদি প্যাকেজ",36:"৩ বছর মেয়াদি প্যাকেজ"},DM={1:30,3:90,6:182,12:365,24:730,36:1095},NM={},DY={};
+KA.forEach(function(k){var m=parseInt(k);NM[k]=PT[m]+(/c$/.test(k)?" (ক্লাসসহ)":"");DY[k]=DM[m]});window.PKN=function(k){return NM[k]||"প্যাকেজ"};
+function kls(k){return/c$/.test(String(k))}
+function clsOn(){return+(((SH.cfg||{}).pkcls)||0)===1}
+window.PKP=function(){var d={"1":[99,0],"3":[299,199],"6":[499,399],"12":[799,599],"24":[1499,999],"36":[1999,1299],"1c":[199,0],"3c":[599,449],"6c":[999,799],"12c":[1599,1299],"24c":[2799,2199],"36c":[3599,2899]},c=(SH.cfg||{}).pkp||{};KA.forEach(function(M){if(c[M]&&+c[M][0]>0)d[M]=[+c[M][0],+c[M][1]||0]});return d};
 function price(M){var p=PKP()[M];return p[1]>0&&p[1]<p[0]?p[1]:p[0]}
 function fb(){return!!(window.FBON&&window.FB)}
-function act(){var a=S.appr||[],ex=S.exp||{},best=0,bt=0;[1,3,6,12].forEach(function(M){var id="pk"+M;if(a.indexOf(id)>=0&&(ex[id]||0)>Date.now()&&ex[id]>bt){best=M;bt=ex[id]}});return{M:best,exp:bt}}
-var tc0=window.tcEnr;window.tcEnr=function(c,v){if(!fb())return tc0(c,v);if(v!==undefined)return v;var M=act().M;return M==1?3:M};
+function act(){var a=S.appr||[],ex=S.exp||{},best=0,bt=0;KA.forEach(function(M){var id="pk"+M;if(a.indexOf(id)>=0&&(ex[id]||0)>Date.now()&&ex[id]>bt){best=M;bt=ex[id]}});return{M:best,exp:bt}}
+var tc0=window.tcEnr;window.tcEnr=function(c,v){if(!fb())return tc0(c,v);if(v!==undefined)return v;var M=parseInt(act().M)||0;return M==1?3:M>12?12:M};window.PKACT=function(){return act()};
 function pend(){var L=(ls("ec_pkpend")||[]).filter(function(x){return Date.now()-x.at<15*864e5});return L}
-ACT.pkg=function(){S.cur=ACT.pkg;shell(1);var a=act(),P=PKP(),pd=pend(),h='<h1>📦 প্যাকেজ নির্বাচন</h1><p class="sub">যেকোনো একটি প্যাকেজ নিলে সব ট্যাবে (বিসিএস, প্রাথমিক, শিক্ষক নিবন্ধন, ব্যাংক ইত্যাদি) সেই কোর্সের লাইভ পরীক্ষা দিতে পারবেন। প্রতিটি পরীক্ষা ৩০ নম্বরের; ৩ মাস, ৬ মাস ও ১ বছরের কোর্সে মেয়াদের মধ্যে পুরো সিলেবাস শেষ।</p><div class="ban">🎁 প্রতি শুক্রবারের ২০০ নম্বরের ফুল মডেল টেস্ট সবার জন্য ফ্রি।</div>';
+function bad(k){var p=PKP()[k],o=p[1]>0&&p[1]<p[0];return o?'<span class="psv">'+bn(Math.round((p[0]-p[1])/p[0]*100))+'% সাশ্রয়</span>':""}
+function big(k,t,c){var p=PKP()[k],o=p[1]>0&&p[1]<p[0],m=parseInt(k);return'<div class="pbig">'+(t?'<span class="ptag" style="background:'+c+'">'+t+'</span>':"")+'<div class="pb1"><b>'+MN[m]+' মেয়াদি প্যাকেজ</b><span class="ppr">৳'+bn(price(k))+'</span>'+(o?'<s>৳'+bn(p[0])+'</s>':"")+bad(k)+'</div><button class="primary" data-a="pbuy" data-m="'+k+'">'+(kls(k)&&!clsOn()?"বিস্তারিত":"প্যাকেজ কিনুন")+'</button></div>'}
+function prow(k){var p=PKP()[k],o=p[1]>0&&p[1]<p[0];return'<button class="prow" data-a="pbuy" data-m="'+k+'"><span><b>'+PT[parseInt(k)]+'</b><span class="ppr">৳'+bn(price(k))+(o?' <s>৳'+bn(p[0])+'</s>':"")+'</span>'+bad(k)+'</span><i>›</i></button>'}
+function psec(id,h,sub,c){var x=c?"c":"";return'<div id="'+id+'" class="psec"><h2>'+h+'</h2><p class="sub">'+sub+'</p><div class="pg3">'+big("36"+x,"সেরা মূল্য","#ddd6fe")+big("24"+x)+big("12"+x,"জনপ্রিয়","#a5e3ff")+'</div>'+prow("6"+x)+prow("3"+x)+prow("1"+x)+'</div>'}
+ACT.pkg=function(d){S.cur=ACT.pkg;shell(1);var a=act(),pd=pend(),g=S.pkFor,h='<div class="top"><button class="link" data-a="'+(g?"cg":"gh")+'" data-k="'+(g?g.k:"")+'">← '+(g?esc(catName(g.k)):"হোম")+'</button></div><h1>📦 প্যাকেজ</h1>';
+ if(g&&!a.M)h+='<div class="card" style="border-color:#f59e0b"><b>🔒 '+esc(g.n)+'</b><p class="sub" style="margin:4px 0 10px">এই পরীক্ষা দিতে নিচের যেকোনো একটি প্যাকেজ নিন।</p><button data-a="cpv" data-k="'+g.k+'" data-t="'+g.t+'">আগে রুটিন ও সিলেবাস দেখুন</button></div>';
  if(a.M)h+='<div class="card" style="border-color:#16a34a"><b>✅ আপনার প্যাকেজ: '+NM[a.M]+'</b><p class="sub" style="margin:4px 0 0">মেয়াদ শেষ: '+dfmt(new Date(a.exp+216e5).toISOString().slice(0,10))+'</p></div>';
  if(!a.M)CR().forEach(function(c){if(pkOld(c.id))h+='<div class="card" style="border-color:#16a34a"><b>✅ আপনার আগের কোর্স: '+esc(c.title)+'</b><p class="sub" style="margin:4px 0 0">'+((S.exp||{})[c.id]?'মেয়াদ শেষ: '+dfmt(new Date(S.exp[c.id]+216e5).toISOString().slice(0,10))+'। ':'')+'মেয়াদ পর্যন্ত সব পরীক্ষা দিতে পারবেন।</p><button class="link" data-a="crs" data-id="'+esc(c.id)+'">কোর্স খুলুন ›</button></div>'});
- [1,3,6,12].forEach(function(M){var p=P[M],off=p[1]>0&&p[1]<p[0],pr=price(M),on=a.M==M,pp=pd.filter(function(x){return x.M==M})[0];
-  h+='<div class="card" style="border-left:5px solid '+CL[M]+';position:relative">'+(M==6?'<span class="chip red" style="position:absolute;top:10px;right:10px">⭐ সবচেয়ে জনপ্রিয়</span>':'')+'<h2 style="margin:0">'+IC[M]+' '+NM[M]+'</h2><span class="chip" style="border-color:'+CL[M]+';color:'+CL[M]+';margin-top:4px">'+TG[M]+'</span>'+
-   '<p style="margin:8px 0 2px">'+(off?'<s class="sub" style="font-size:15px">৳'+bn(p[0])+'</s> ':'')+'<b style="font-size:26px;color:'+CL[M]+'">৳'+bn(pr)+'</b> <span class="sub">/ '+bn(DY[M])+' দিন</span>'+(off?' <span class="chip ok">'+bn(p[0]-pr)+' টাকা ছাড়</span>':'')+'</p><p class="sub" style="margin:0 0 8px">দিনে মাত্র ~'+bn(Math.round(pr/DY[M]*10)/10)+' টাকা'+(M==1?'<br>৩০ দিন ৩ মাসের কোর্সের প্রতিদিনের পরীক্ষা; পুরো সিলেবাস শেষ করতে ৩ মাস বা বেশি মেয়াদ নিন':'')+'</p>'+
-   (on?'<div class="ban" style="margin:0">✅ চালু আছে</div>':pp?'<div class="ban off" style="margin:0">⏳ পেমেন্ট যাচাই চলছে (TrxID '+esc(pp.t)+')। অনুমোদন হলে নিজে থেকে চালু হবে।</div>':'<button class="primary" style="margin:0" data-a="pbuy" data-m="'+M+'">'+(a.M?'এই প্যাকেজ নিন':'কিনুন')+'</button>')+'</div>'});
+ pd.forEach(function(x){if(a.M!=x.M)h+='<div class="ban off">⏳ '+NM[x.M]+': পেমেন্ট যাচাই চলছে (TrxID '+esc(x.t)+')। অনুমোদন হলে নিজে থেকে চালু হবে।</div>'});
+ h+='<div class="seg pseg"><button data-a="pjmp" data-i="ps1">ক্লাস ছাড়া (শুধু পরীক্ষা)</button><button data-a="pjmp" data-i="ps2">ক্লাসসহ</button></div>'+
+ psec("ps1","১ প্যাকেজেই সকল চাকরির প্রস্তুতি","বিসিএস, ব্যাংক, প্রাথমিক শিক্ষক, শিক্ষক নিবন্ধন, নন-ক্যাডার, পেট্রোবাংলা ও ১১-২০ গ্রেড",0)+
+ psec("ps2","ক্লাসসহ প্যাকেজ",clsOn()?"সব পরীক্ষা ও ভিডিও ক্লাস একসঙ্গে":"সব পরীক্ষা ও ভিডিও ক্লাস একসঙ্গে। ক্লাস এখনো শুরু হয়নি, শুরু হলে কেনা যাবে।",1)+
+ '<div class="ban">🎁 প্রতি শুক্রবারের ২০০ নম্বরের ফুল মডেল টেস্ট সবার জন্য ফ্রি।</div>';
  if(fb())h+='<button data-a="pref">🔄 পেমেন্ট অনুমোদন হয়েছে কিনা দেখুন</button>';
  var oc=SH.courses.filter(function(c){return c.id!="monthly24"});if(oc.length)h+='<h2>অন্যান্য কোর্স</h2>'+oc.map(function(c){return'<div class="card"><div class="h"><span><b>'+esc(c.title)+'</b><br><small style="color:var(--mute)">'+(+c.price>0?'৳'+bn(c.price):'ফ্রি')+'</small></span><button class="link" data-a="crs" data-id="'+esc(c.id)+'">দেখুন ›</button></div></div>'}).join("");
  if(!ADMIN())h+=myPay();
  A.innerHTML=h;window.scrollTo&&window.scrollTo(0,0)};
+ACT.pjmp=function(d){var e=$(d.i);if(e)e.scrollIntoView({behavior:"smooth",block:"start"})};
 ACT.pref=async function(){try{await FB.syncAll();toast(act().M?"প্যাকেজ চালু আছে।":"এখনো অনুমোদন হয়নি।")}catch(e){}ACT.pkg()};
 ACT.tcy=function(d){ACT.pbuy({m:d.m})};
 ACT.tcx=function(){toast("প্যাকেজের মেয়াদ শেষ হলে নিজে থেকে বন্ধ হবে।")};
-ACT.pbuy=function(d){var M=+d.m,pr=price(M),pm=typeof PAY=="function"?PAY():[];S.cur=function(){ACT.pbuy(d)};shell(1);
- var h='<div class="top"><button class="link" data-a="pkg">← প্যাকেজ</button></div><h1>প্যাকেজ কিনুন</h1><div class="card"><h2 style="margin:0">'+IC[M]+' '+NM[M]+'</h2><p class="score" style="font-size:34px;margin:6px 0">৳'+bn(pr)+'</p><p class="sub" style="margin:0">মেয়াদ '+bn(DY[M])+' দিন · সব ট্যাবে পরীক্ষা</p></div>';
+function ben(M){var c=kls(M),L=["সব চাকরির ট্যাবের সব কোর্সের পরীক্ষা, মেয়াদ "+bn(DY[M])+" দিন","প্রতি সপ্তাহে ফুল মডেল টেস্ট ও প্রতিদিন ডেইলি কুইজ","৩ মাস, ৬ মাস বা ১ বছরে পুরো সিলেবাস শেষ করার রুটিন","প্রতিটি প্রশ্নের সঠিক উত্তর ও ব্যাখ্যা","প্রতি কোর্সের মেধাতালিকায় নিজের অবস্থান","আর্কাইভ, ফলাফল এবং ভুল ও বাদ পড়া প্রশ্নের আলাদা তালিকা"];if(c)L.push(clsOn()?"বিষয়ভিত্তিক ভিডিও ক্লাস":"বিষয়ভিত্তিক ভিডিও ক্লাস (শুরু হলে)");
+ return'<div class="card"><h2>এই প্যাকেজে যা পাবেন</h2>'+L.map(function(x){return'<p style="margin:0 0 6px">✅ '+x+'</p>'}).join("")+(c?"":'<p class="sub" style="margin:6px 0 0">এই প্যাকেজে ভিডিও ক্লাস নেই।</p>')+'<p class="sub" style="margin:6px 0 0">পরীক্ষা হয় প্রকাশিত রুটিন অনুযায়ী।</p></div>'}
+ACT.pbuy=function(d){var M=String(d.m),pr=price(M),p0=PKP()[M],pm=typeof PAY=="function"?PAY():[];S.cur=function(){ACT.pbuy(d)};shell(1);
+ var h='<div class="top"><button class="link" data-a="pkg">← প্যাকেজ</button></div><h1>'+NM[M]+'</h1><div class="card"><p class="score" style="font-size:34px;margin:0">৳'+bn(pr)+(pr<p0[0]?' <s style="font-size:18px;color:var(--mute)">৳'+bn(p0[0])+'</s>':'')+'</p><p class="sub" style="margin:0">মেয়াদ '+bn(DY[M])+' দিন · দিনে প্রায় '+bn(Math.round(pr/DY[M]*10)/10)+' টাকা</p>'+bad(M)+'</div>'+ben(M);
+ if(kls(M)&&!clsOn()){A.innerHTML=h+'<div class="ban off">🎬 ভিডিও ক্লাস এখনো শুরু হয়নি, তাই ক্লাসসহ প্যাকেজ এখন কেনা যাবে না।</div><button class="primary" data-a="pbuy" data-m="'+parseInt(M)+'">ক্লাস ছাড়া প্যাকেজটি দেখুন (৳'+bn(price(parseInt(M)))+')</button>';window.scrollTo&&window.scrollTo(0,0);return}
+ h+='<h2>পেমেন্ট</h2>';
  if(!pm.length){A.innerHTML=h+'<div class="card"><p class="sub" style="margin:0">অ্যাডমিন এখনো পেমেন্ট নম্বর দেননি। কিছুক্ষণ পরে চেষ্টা করুন।</p></div>';return}
  h+='<div class="card"><h2>১. টাকা পাঠান</h2><p class="sub" style="margin:0 0 6px">নিচের যেকোনো নম্বরে <b>৳'+bn(pr)+'</b> <b>Send Money</b> করুন:</p>'+pm.map(function(x){return'<div class="h"><b>'+esc(x[0])+'</b><span style="font-size:17px;font-weight:700">'+esc(x[1])+'</span></div>'}).join("")+'</div>'+
   '<div class="card"><h2>২. তথ্য দিন</h2><label for="pm">মাধ্যম</label><select id="pm">'+pm.map(function(x){return'<option>'+esc(x[0])+'</option>'}).join("")+'</select>'+fld("ps","যে নম্বর থেকে পাঠিয়েছেন (01XXXXXXXXX)","tel")+fld("pa","কত টাকা পাঠিয়েছেন","number")+fld("pt2","TrxID (লেনদেন নম্বর)")+'<p class="err" id="er"></p><button class="primary" data-a="pbs" data-m="'+M+'">পেমেন্ট জমা দিন</button><p class="sub" style="margin:8px 0 0">অ্যাডমিন TrxID যাচাই করে অনুমোদন দিলে প্যাকেজ নিজে থেকে চালু হবে।</p></div>';
  A.innerHTML=h;var pa=$("pa");if(pa)pa.value=pr;window.scrollTo&&window.scrollTo(0,0)};
-ACT.pbs=async function(d){var M=+d.m,pr=price(M),s=(v("ps")||"").replace(/\s|-/g,""),t=(v("pt2")||"").trim().toUpperCase(),sa=+v("pa"),er=$("er");
+ACT.pbs=async function(d){var M=String(d.m),pr=price(M),s=(v("ps")||"").replace(/\s|-/g,""),t=(v("pt2")||"").trim().toUpperCase(),sa=+v("pa"),er=$("er");
  if(!/^01[3-9]\d{8}$/.test(s)||t.length<6||!(sa>0)){er.textContent="সঠিক পাঠানো নম্বর, টাকার অঙ্ক ও TrxID দিন।";return}
  if(sa<pr){er.textContent="কমপক্ষে ৳"+bn(pr)+" পাঠাতে হবে।";return}
  if(!fb()){tc0("",M);ls("ec_pkpend",pend().concat([{M:M,t:t,at:Date.now()}]));toast("জমা হয়েছে।");ACT.pkg();return}
  if(!FB.uid()){er.textContent="আগে লগইন করুন।";return}
  er.textContent="জমা হচ্ছে…";
- try{var u=ls("ec_user")||{};await FB.fadd("orders",{uid:FB.uid(),un:u.name||"",ui:u.phone||"",c:"pk"+M,ct:NM[M]+" (প্যাকেজ)",m:v("pm"),s:s,t:t,a:pr,sa:sa,pm:0,d:DY[M],st:"pending",at:Date.now()});
+ try{var u=ls("ec_user")||{};await FB.fadd("orders",{uid:FB.uid(),un:u.name||"",ui:u.phone||"",c:"pk"+M,ct:NM[M],m:v("pm"),s:s,t:t,a:pr,sa:sa,pm:0,d:DY[M],st:"pending",at:Date.now()});
   ls("ec_pkpend",pend().filter(function(x){return x.M!=M}).concat([{M:M,t:t,at:Date.now()}]));alert("পেমেন্ট জমা হয়েছে। অ্যাডমিন যাচাই করলে প্যাকেজ নিজে থেকে চালু হবে।");ACT.pkg()}catch(e){er.textContent=(FB.em?FB.em(e):"জমা দেওয়া যায়নি।")}};
 /* অ্যাডমিন: দাম নির্ধারণ */
-function pcard(){var P=PKP(),h='<div class="card" id="pkpc"><h2>💰 প্যাকেজের দাম</h2><p class="sub" style="margin:0 0 6px">নিয়মিত দাম ও অফার দাম (অফার না থাকলে ০ দিন)। পেমেন্ট নম্বর আগের মতো সেটিংস থেকে।</p>';
- [1,3,6,12].forEach(function(M){h+='<div class="row" style="align-items:end;gap:8px"><div style="flex:1"><label for="pk'+M+'a">'+NM[M]+' — নিয়মিত</label><input id="pk'+M+'a" type="number" value="'+P[M][0]+'"></div><div style="flex:1"><label for="pk'+M+'b">অফার</label><input id="pk'+M+'b" type="number" value="'+P[M][1]+'"></div></div>'});
- return h+'<button class="primary" data-a="pkps">দাম সংরক্ষণ</button></div>'}
-ACT.pkps=async function(){var o={};[1,3,6,12].forEach(function(M){o[M]=[+v("pk"+M+"a")||0,+v("pk"+M+"b")||0]});if(![1,3,6,12].every(function(M){return o[M][0]>0})){alert("নিয়মিত দাম দিন।");return}
- try{var c=Object.assign({},SH.cfg||{},{pkp:o});await DB.doc("cfg/main").set(c);SH.cfg=c;toast("দাম সংরক্ষিত হয়েছে।")}catch(e){alert("সংরক্ষণ করা যায়নি।")}};
+function pcard(){var P=PKP(),r=function(M){return'<div class="row" style="align-items:end;gap:8px"><div style="flex:1"><label for="pk'+M+'a">'+MN[parseInt(M)]+' — নিয়মিত</label><input id="pk'+M+'a" type="number" value="'+P[M][0]+'"></div><div style="flex:1"><label for="pk'+M+'b">অফার</label><input id="pk'+M+'b" type="number" value="'+P[M][1]+'"></div></div>'};
+ return'<div class="card" id="pkpc"><h2>💰 প্যাকেজের দাম</h2><p class="sub" style="margin:0 0 6px">নিয়মিত দাম ও অফার দাম (অফার না থাকলে ০ দিন)। পেমেন্ট নম্বর আগের মতো সেটিংস থেকে।</p><h2>ক্লাস ছাড়া</h2>'+KS.map(r).join("")+'<h2 style="margin-top:16px">ক্লাসসহ</h2><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="pkcl" style="width:auto"'+(clsOn()?" checked":"")+'> ক্লাস শুরু হয়েছে, বিক্রি চালু</label><p class="sub" style="margin:0">টিক না দিলে ব্যবহারকারীরা দাম ও সুবিধা দেখবেন, কিন্তু কিনতে পারবেন না।</p>'+KC.map(r).join("")+'<button class="primary" data-a="pkps">দাম সংরক্ষণ</button></div>'}
+ACT.pkps=async function(){var o={};KA.forEach(function(M){o[M]=[+v("pk"+M+"a")||0,+v("pk"+M+"b")||0]});if(!KA.every(function(M){return o[M][0]>0})){alert("সব ঘরে নিয়মিত দাম দিন।");return}
+ try{var c=Object.assign({},SH.cfg||{},{pkp:o,pkcls:$("pkcl")&&$("pkcl").checked?1:0});await DB.doc("cfg/main").set(c);SH.cfg=c;toast("দাম সংরক্ষিত হয়েছে।")}catch(e){alert("সংরক্ষণ করা যায়নি।")}};
 /* nb104: একটিই ব্যবস্থা — প্যাকেজ, আগের কেনা কোর্স, ফ্রি অফার বা ট্রায়াল থাকলে প্রবেশাধিকার; "কোর্স" পাতাই প্যাকেজ পাতা */
 var cr2=CR;CR=function(){var l=cr2();return S.accQ?l.concat([{id:"__acc",title:"",price:1,days:0}]):l};
-window.pkAccess=function(){if(S.pkAllow||tcEnr()>0)return true;if((S.appr||[]).some(function(id){return!/^pk\d+$/.test(id)&&pkOld(id)}))return true;var o=S.accQ;S.accQ=1;try{return enr().indexOf("__acc")>=0}catch(e){return false}finally{S.accQ=o}};
+window.pkAccess=function(){if(S.pkAllow||tcEnr()>0)return true;if((S.appr||[]).some(function(id){return!/^pk\d+c?$/.test(id)&&pkOld(id)}))return true;var o=S.accQ;S.accQ=1;try{return enr().indexOf("__acc")>=0}catch(e){return false}finally{S.accQ=o}};
 var e2=enr;enr=function(){var l=e2();if(tcEnr()>0)SH.courses.forEach(function(c){if(l.indexOf(c.id)<0)l.push(c.id)});return l};
 courses=function(){ACT.pkg()};
 pkgCard=function(){if(ADMIN())return"";var a=act(),x=S.exp||{},L=a.M?[[NM[a.M],a.exp]]:CR().filter(function(c){return pkOld(c.id)}).map(function(c){return[c.title,x[c.id]]});
@@ -3183,7 +3209,7 @@ var a0=adm;adm=function(){a0();try{if(!ADMIN())return;var h=A.querySelector("h1"
 var t0=Date.now(),lt=0,run=0;
 function wait(){if(!FB.uid()||S.isAdm)return false;if((S.myo||[]).some(function(o){return o.st=="pending"}))return true;var a=S.appr||[],x=S.exp||{};
  return(ls("ec_pkpend")||[]).some(function(p){var k="pk"+p.M;return Date.now()-p.at<2592e5&&!(a.indexOf(k)>=0&&(x[k]||0)>Date.now())})}
-function nm(id){var m={pk1:"১ মাসের কোর্স",pk3:"৩ মাসের কোর্স",pk6:"৬ মাসের কোর্স",pk12:"১ বছরের কোর্স"}[id];if(m)return m;try{var c=CR().filter(function(x){return x.id==id})[0];if(c)return c.title}catch(e){}return"আপনার কোর্স"}
+function nm(id){var m=/^pk\d+c?$/.test(id)&&window.PKN?PKN(id.slice(2)):"";if(m)return m;try{var c=CR().filter(function(x){return x.id==id})[0];if(c)return c.title}catch(e){}return"আপনার কোর্স"}
 function say(L){var o=$("gok");if(o)o.remove();var d=document.createElement("div");d.id="gok";d.style.cssText="position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));z-index:10001;background:#16803c;color:#fff;border-radius:14px;padding:14px 16px;font-weight:700;box-shadow:0 6px 24px rgba(0,0,0,.3)";d.textContent="🎉 "+L.map(nm).join(", ")+" চালু হয়েছে!";d.onclick=function(){d.remove()};document.body.appendChild(d);setTimeout(function(){d.remove()},12000)}
 function redraw(){var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;try{if(typeof S.cur=="function"&&(S.cur===home||S.cur===courses||S.cur===ACT.pkg||!A.querySelector("input,textarea,select")))S.cur()}catch(e){}}
 /* নতুন অনুমতি এলে (যে পথেই আসুক) একবার জানায় */
@@ -3232,6 +3258,114 @@ var OP={};function ky(c){var f=c.firstElementChild;return f?f.textContent.replac
 function fold(){[].forEach.call(A.children,function(c){if(!c.classList.contains("card")||!c.firstElementChild&&c.id!="ust")return;c.classList.add("acc");var warn=c.id=="rtb"&&c.textContent.indexOf("⚠")>=0&&OP[ky(c)]!==0;c.classList.toggle("cl",!(OP[ky(c)]||warn));var t=c.firstElementChild?c.firstElementChild.textContent:"";if(/^পেমেন্ট রিকোয়েস্ট|প্রস্তাবিত/.test(t)&&/\([১-৯1-9]/.test(t))c.classList.add("hot")})}
 document.addEventListener("click",function(e){var c=e.target.closest&&e.target.closest(".acc");if(!c||!A.contains(c)||e.target.closest("button,a,input,select,textarea,label"))return;var f=c.firstElementChild;if(!f||!f.contains(e.target))return;OP[ky(c)]=c.classList.toggle("cl")?0:1});
 var a0=adm;adm=function(){var y=window.scrollY,s=S.cur===adm&&A.querySelector(".acc");a0.apply(this,arguments);try{if(ADMIN()){fold();window.scrollTo(0,s?y:0)}}catch(e){}};ACT.am=adm;
+})();
+</script>
+<style id="nb110">
+.pls{display:flex;flex-direction:column;gap:12px;margin:14px 0 18px}
+.pl{position:relative;width:100%;background:#fff;color:var(--ink);border:1px solid #d5def3;border-radius:99px;padding:15px 20px;font-size:17px;font-weight:700;text-align:center;box-shadow:inset 0 1px 0 #fff,0 3px 10px rgba(43,80,170,.12)}
+.pl small{display:block;font-size:12.5px;font-weight:500;color:var(--mute);line-height:1.35}
+.pl .lvd{position:absolute;top:7px;right:20px;color:#e0182d;font-size:12.5px;font-weight:800;display:flex;align-items:center;gap:5px}
+.pl .lvd:before{content:"";width:9px;height:9px;border-radius:50%;background:#e0182d;box-shadow:0 0 0 4px rgba(224,24,45,.15);animation:lvd 1s infinite}
+.pl .lk{position:absolute;left:18px;top:50%;transform:translateY(-50%);font-size:14px}
+.q5{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px;margin-top:6px}
+.q5 button{border:0;background:none;padding:0;color:var(--ink);font-size:12.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:6px;flex:1}
+.q5 i{font-style:normal;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:#fff;border:1px solid #dfe6f6;box-shadow:0 3px 10px rgba(20,33,61,.13)}
+.psec{scroll-margin-top:12px;margin:18px 0 22px}.psec>h2{text-align:center;font-size:21px;margin:0 0 2px}.psec>.sub{text-align:center;margin:0 0 20px;font-size:14.5px}
+.pg3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.pbig{position:relative;border:1px solid #d5def3;border-radius:14px;background:#fff;box-shadow:0 5px 16px rgba(43,80,170,.12);display:flex;flex-direction:column}
+.pb1{padding:18px 8px 8px;flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:1px}.pb1 b{font-size:14.5px;line-height:1.35}.pb1 s{font-size:12.5px;color:var(--mute)}
+.pbig button.primary{margin:6px;width:auto;padding:9px 2px;font-size:13.5px}
+.ptag{position:absolute;top:-11px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:700;color:#1e1b4b;padding:2px 10px;border-radius:7px;white-space:nowrap}
+.ppr{font-size:19px;font-weight:800;display:block}.ppr s{font-size:14px;font-weight:500;color:var(--mute)}.psv{color:#15803d;font-size:12.5px;font-weight:700}
+.prow{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;background:#fff;color:var(--ink);border:1px solid #d5def3;border-radius:14px;padding:13px 16px;margin-bottom:12px;box-shadow:0 3px 10px rgba(43,80,170,.1)}
+.prow b{font-size:17px}.prow i{font-style:normal;font-size:28px;color:var(--mute);line-height:1}
+.lvb{margin-right:6px}
+.mrk{display:flex;align-items:center;gap:10px;padding:9px 10px;border-bottom:1px solid var(--line)}.mrk .n{width:34px;text-align:center;font-weight:800;font-size:17px;flex:none}.mrk .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.mrk.me{background:#eaf1ff;border-radius:10px}
+</style>
+<script>
+/* nb110: হোমের ট্যাব → কোর্সের তালিকা → পরীক্ষার পাতা; প্যাকেজ না থাকলে প্যাকেজের পাতা; প্রতিটি কোর্সের রুটিন অ্যাডমিন আলাদা তারিখে প্রকাশ করেন; কোর্সভিত্তিক মেধাতালিকা (Firestore merit/<পরীক্ষা>_<uid>) */
+(function(){
+document.head.appendChild(document.getElementById("nb110"));
+var SHN={bcs:"বিসিএস",pri:"প্রাইমারি",ntrca:"নিবন্ধন (NTRCA)",petro:"পেট্রোবাংলা",bank:"ব্যাংক",noncad:"নন-ক্যাডার",subj:"সাবজেক্টিভ",g1120:"১১-২০ গ্রেড",other:"অন্যান্য"},KW={bcs:"বিসিএস",pri:"প্রাথমিক",ntrca:"নিবন্ধন",bank:"ব্যাংক",petro:"পেট্রোবাংলা"};
+var TS=[[7,"ফুল মডেল টেস্ট","সপ্তাহে একটি পূর্ণ নম্বরের পরীক্ষা"],[12,"প্রস্তুতি [লং কোর্স]","১ বছরে পুরো সিলেবাস · ৩ দিনে একটি"],[6,"প্রস্তুতি [৬ মাসের কোর্স]","৬ মাসে পুরো সিলেবাস · একদিন পরপর"],[3,"প্রস্তুতি [৩ মাসের কোর্স]","৩ মাসে পুরো সিলেবাস · প্রতিদিন"],[1,"ডেইলি কুইজ","প্রতিদিন একটি বিষয়ে ২০ নম্বর"]];
+function sn(k){return SHN[k]||catName(k)}
+function tn(k,t){return t==0?sn(k)+" বিশেষ পরীক্ষা":sn(k)+" "+TS.filter(function(x){return x[0]==t})[0][1]}
+function trk(e){var p=PMID(e.doc);return p?p.M:0}
+function exs(k,t){return allEx().filter(function(e){var p=PMID(e.doc);return p?p.c==k&&p.M==t:t==0&&inCat(e,k)&&String(e.cat).indexOf("c:")!=0}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0})}
+function can(){return ADMIN()||(window.pkAccess&&pkAccess())}
+/* ১. ট্যাবের কোর্স তালিকা */
+cg=function(k){S.cur=function(){cg(k)};S.pkFor=null;shell(1);var td=tdy(),all=allEx().filter(function(e){return inCat(e,k)}),ok=can(),ad=ADMIN(),by={};all.forEach(function(e){var t=trk(e);(by[t]=by[t]||[]).push(e)});
+ function pill(t){var L=by[t]||[],today=L.filter(function(e){return e.date==td}),lv=today.length>0,dn=lv&&today.every(function(e){return exDone(e.key)}),up=L.filter(function(e){return e.date>td}).sort(function(a,b){return a.date<b.date?-1:1})[0],e=t?TK.end(k,t):"",s=t?TS.filter(function(x){return x[0]==t})[0][2]:"অ্যাডমিনের আলাদা প্রকাশ করা পরীক্ষা";
+  if(ad)s=t?(e&&e>=td?"✅ প্রকাশিত, "+dfmt(e).split(",")[0]+" পর্যন্ত":"⚠️ রুটিন প্রকাশ করা নেই"):bn(L.length)+"টি পরীক্ষা";else if(!lv&&up)s="পরের পরীক্ষা: "+dfmt(up.date).split(",")[0];else if(!L.length)s="শিগগিরই শুরু হবে";
+  return'<button class="pl" data-a="cp" data-k="'+k+'" data-t="'+t+'">'+(ok?"":'<span class="lk">🔒</span>')+(dn?'<span class="lvd" style="color:#15803d">✓ দেওয়া হয়েছে</span>':lv?'<span class="lvd">লাইভ</span>':"")+esc(tn(k,t))+'<small>'+s+'</small></button>'}
+ var h='<div class="top"><button class="link" data-a="gh">← হোম</button></div><h1 style="text-align:center">'+esc(catName(k))+'</h1><div class="pls">'+TS.map(function(x){return pill(x[0])}).join("")+((by[0]||[]).length||ad?pill(0):"")+
+  '<button class="pl" data-a="arc" data-k="'+k+'">'+esc(sn(k))+' প্রস্তুতি (আর্কাইভ)<small>আগের সব পরীক্ষা</small></button><button class="pl" data-a="cjs" data-k="'+k+'">'+esc(sn(k))+' জব সলিউশন<small>হয়ে যাওয়া পরীক্ষার প্রশ্ন ও ব্যাখ্যা</small></button></div>';
+ var T=all.filter(function(e){return e.date==td});if(T.length)h+='<h2 style="text-align:center">আজকের পরীক্ষা</h2><div class="card">'+T.map(function(e){return row(esc(e.title),bn(e.marks)+" নম্বর · "+bn(exMin(e))+" মিনিট",exDone(e.key)?'<span class="chip ok">✓</span>':'<button class="link" data-a="rt" data-k="'+e.key+'">পরীক্ষা দিন</button>')}).join("")+'</div>';
+ h+='<div class="q5">'+[["arc","🗂️","আর্কাইভ"],["rs","🏅","ফলাফল"],["rcat","🗓️","রুটিন"],["fvl","❤️","পছন্দ"],["wr","❌","ভুল"]].map(function(x){return'<button data-a="'+x[0]+'" data-k="'+k+'"><i>'+x[1]+'</i>'+x[2]+'</button>'}).join("")+'</div>';
+ if(ad)h+='<div style="margin-top:16px">'+adminBox(k)+'</div>';
+ A.innerHTML=h;window.scrollTo&&window.scrollTo(0,0)};
+ACT.cg=function(d){cg(d.k)};
+ACT.cjs=function(d){var w=KW[d.k]||"";if(w&&!(window.JSX||[]).some(function(x){return(x.n||"").indexOf(w)>=0}))w="";S.jsq=w;ACT.jsol()};
+/* ২. কোর্সের পাতা */
+ACT.cp=function(d){if(!can()){S.pkFor={k:d.k,t:+d.t,n:tn(d.k,+d.t)};S.pkgBack=null;ACT.pkg();return}cp(d.k,+d.t)};
+ACT.cpv=function(d){cp(d.k,+d.t)};
+function back(k,t,n){return'<div class="top"><button class="link" data-a="cpv" data-k="'+k+'" data-t="'+t+'">← '+esc(n||tn(k,t))+'</button></div>'}
+function cp(k,t){S.cur=function(){cp(k,t)};shell(1);var td=tdy(),L=exs(k,t),lv=L.filter(function(e){return e.date==td}),nd=lv.filter(function(e){return!exDone(e.key)}),up=L.filter(function(e){return e.date>td}).slice(0,lv.length?1:2),at=' data-k="'+k+'" data-t="'+t+'"';
+ var h='<div class="top"><button class="link" data-a="cg" data-k="'+k+'">← '+esc(catName(k))+'</button></div><h1 style="text-align:center;font-size:24px">'+esc(tn(k,t))+'</h1>';
+ if(ADMIN())h+=pubBox(k,t);
+ h+='<div class="ban'+(nd.length?"":" off")+'" style="margin-top:12px">'+(nd.length?"🔴 আজ লাইভ পরীক্ষা চলছে।<br>রাত ১২টা পর্যন্ত যেকোনো সময় দিতে পারবেন।":lv.length?"✓ আজকের পরীক্ষা দেওয়া হয়েছে।<br>প্রশ্ন ও ব্যাখ্যা রাত ১২টার পর আর্কাইভে।":L.length?"আজ লাইভ পরীক্ষা নেই।<br>আগের প্রশ্ন দেখতে আর্কাইভে যান।":"এই কোর্সের রুটিন এখনো প্রকাশিত হয়নি।")+'</div>'+
+ lv.concat(up).map(function(e){return exCard(e,true)}).join("")+
+ '<div class="mg">'+[["cpr","🗓️ রুটিন"],["cpf","🏅 ফলাফল"],["cpa","🗂️ আর্কাইভ"],["fvl","❤️ পছন্দের তালিকা"],["cps","📋 সিলেবাস"],["mr","🏆 মেধাতালিকা"],["wr","❌ ভুল ও বাদ পড়া"],["go","📄 পিডিএফ"]].map(function(x){return'<button data-a="'+x[0]+'"'+(x[0]=="go"?' data-f="lib"':at)+'>'+x[1]+'</button>'}).join("")+'</div>';
+ A.innerHTML=h;window.scrollTo&&window.scrollTo(0,0)}
+function none(t){return'<div class="card"><p class="sub" style="margin:0">'+t+'</p></div>'}
+function more(L,fn){var n=S.cpn||20;return L.slice(0,n).map(fn).join("")+(L.length>n?'<button class="primary" data-a="cpm">আরও দেখুন</button>':"")}
+ACT.cpm=function(){S.cpn=(S.cpn||20)+20;var y=window.scrollY;S.cur();window.scrollTo(0,y)};
+function page(k,t,ti,f){var g=function(){S.cur=g;shell(1);A.innerHTML=back(k,t)+'<h1>'+ti+'</h1>'+f()};S.cpn=20;g();window.scrollTo&&window.scrollTo(0,0)}
+ACT.cpr=function(d){var k=d.k,t=+d.t;page(k,t,"রুটিন",function(){var L=exs(k,t).filter(function(e){return e.date>=tdy()});return L.length?'<div class="card">'+more(L,function(e){return row(dfmt(e.date),esc(e.title)+" · "+bn(e.marks)+" নম্বর",e.date==tdy()?'<span class="chip red">লাইভ</span>':"")})+'</div>':none("সামনের কোনো পরীক্ষা নেই।")})};
+ACT.cpa=function(d){var k=d.k,t=+d.t;page(k,t,"আর্কাইভ",function(){var L=exs(k,t).filter(function(e){return e.date<tdy()}).reverse();return L.length?more(L,function(e){return exCard(e,true)}):none("আগের কোনো পরীক্ষা নেই।")})};
+ACT.cps=function(d){var k=d.k,t=+d.t;page(k,t,"সিলেবাস",function(){var L=exs(k,t).filter(function(e){return e.date>=tdy()});if(!L.length)return none("রুটিন প্রকাশ হলে সিলেবাস দেখা যাবে।");return more(L,function(e){var g={},K=[];e.syll.forEach(function(x){if(!g[x.s]){g[x.s]=[];K.push(x.s)}g[x.s].push(x.ch)});return'<div class="card"><b>'+dfmt(e.date)+'</b><p class="sub" style="margin:2px 0 6px">'+esc(e.title)+' · '+bn(e.marks)+' নম্বর</p>'+K.map(function(s){return'<p style="margin:0 0 4px"><b>'+esc((F[s]&&F[s].n)||s)+':</b> '+g[s].map(esc).join(", ")+'</p>'}).join("")+'</div>'})})};
+ACT.cpf=function(d){var k=d.k,t=+d.t;page(k,t,"ফলাফল",function(){var m={};exs(k,t).forEach(function(e){m[e.key]=1});var o=(ls("ec_hist")||[]).filter(function(r){return m[r.k]});return o.length?'<div class="card">'+more(o,function(r){return row(esc(r.l),r.at?when(r.at):"",'<b>'+bn(r.s)+'/'+bn(r.m)+'</b> <button class="link" data-a="rv" data-k="'+r.k+'">দেখুন</button>')})+'</div>':none("এই কোর্সে এখনো কোনো পরীক্ষা দেননি।")})};
+/* ৩. অ্যাডমিন: এই কোর্সের রুটিন প্রকাশ */
+function pubBox(k,t){if(!t)return'<div class="card" style="border-color:var(--blue)"><h2>📢 রুটিন প্রকাশ (অ্যাডমিন)</h2><p class="sub">নিজে তারিখ, নম্বর ও টপিক ঠিক করে পরীক্ষা প্রকাশ করুন।</p><button class="primary" style="margin:0" data-a="rtp" data-k="'+k+'">পরীক্ষা বানিয়ে প্রকাশ করুন</button></div>';
+ var td=tdy(),e=TK.end(k,t),on=e&&e>=td,mn=on?TK.add(e,1):td,sp=TK.span(t),f=TK.start(k,t),o="";for(var n=1;n<=TK.cyc[t];n++)if(n!=3){var m=Math.round(sp*n/30.4);o+='<option value="'+n+'"'+(n==1?" selected":"")+'>'+(m>=12?"১ বছর":bn(m)+" মাস")+'</option>'}
+ return'<div class="card" style="border-color:var(--blue)"><h2>📢 রুটিন প্রকাশ (অ্যাডমিন)</h2><p style="margin:0 0 8px;font-weight:700;color:'+(on?"var(--ok)":"var(--bad)")+'">'+(on?"✅ প্রকাশিত"+(f&&f>td?", শুরু "+dfmt(f):"")+", চলবে "+dfmt(e)+" পর্যন্ত":"এখনো প্রকাশ করা নেই। ব্যবহারকারীরা দেখছেন: শিগগিরই শুরু হবে।")+'</p><div class="row"><div><label for="tkf" style="margin-top:0">'+(on?"পরের রুটিন শুরু":"শুরুর তারিখ")+'</label><input id="tkf" type="date" min="'+mn+'" value="'+(on?mn:TK.add(td,1))+'"></div><div><label for="tkn" style="margin-top:0">কত দিন চলবে</label><select id="tkn">'+o+'</select></div></div><button class="primary" style="margin-top:10px" data-a="tkp" data-k="'+k+'" data-t="'+t+'">'+(on?"রুটিন বাড়ান":"📢 এই কোর্সের রুটিন প্রকাশ করুন")+'</button>'+(e?'<button style="width:100%;margin-top:8px;border-color:var(--bad);color:var(--bad)" data-a="tkx" data-k="'+k+'" data-t="'+t+'">রুটিন সরান</button>':"")+'</div>'}
+ACT.tkp=function(d){if(!ADMIN())return;if(!DB){alert("প্রকাশের জন্য অ্যাডমিন অ্যাকাউন্টে লগইন থাকতে হবে।");return}var k=d.k,t=+d.t,f=v("tkf"),n=+v("tkn")||1,e=TK.end(k,t),mn=e&&e>=tdy()?TK.add(e,1):tdy();
+ if(!/^\d{4}-\d\d-\d\d$/.test(f)||f<mn){alert("শুরুর তারিখ "+dfmt(mn)+" বা তার পরের হতে হবে।");return}
+ ask(tn(k,t)+"\n"+dfmt(f)+" থেকে "+dfmt(TK.add(f,TK.span(t)*n-1))+" পর্যন্ত রুটিন প্রকাশ করবেন?",async function(){try{await TK.pub(k,t,f,n);toast("রুটিন প্রকাশিত হয়েছে।")}catch(x){alert("প্রকাশ করা যায়নি: "+((x&&x.message)||(x&&x.error&&x.error.message)||x))}cp(k,t)})};
+ACT.tkx=function(d){if(!ADMIN()||!DB)return;var k=d.k,t=+d.t;ask(tn(k,t)+" — রুটিন সরিয়ে নেবেন? চলমান ও সামনের সব পরীক্ষা, আর্কাইভসহ, ব্যবহারকারীরা আর দেখবেন না।",async function(){try{await TK.del(k,t);toast("সরানো হয়েছে।")}catch(x){alert("সরানো যায়নি।")}cp(k,t)})};
+/* ৪. প্যাকেজ না থাকলে সরাসরি প্যাকেজের পাতা; সাধারণ রুটিন/সিলেবাস পাতায় কুইজ বাদ */
+window.noPkg=function(){S.pkgBack=null;ACT.pkg()};
+var hm=home;home=function(){S.pkFor=null;return hm.apply(this,arguments)};
+["routine","syl"].forEach(function(n){var f=window[n];if(typeof f=="function")window[n]=function(){S.tcOnly=1;try{return f.apply(this,arguments)}finally{S.tcOnly=0}}});
+/* ৫. মেধাতালিকা */
+function on(){return!!(window.FBON&&window.FB&&FB.uid())}
+function key(x){return String(x).replace(/[^A-Za-z0-9_.~-]/g,"-")}
+function crs(k){if(/^w\d+$/.test(k))return{c:"wk-0",d:wkDay(+k.slice(1))};var e=allEx().filter(function(x){return x.key==k})[0];if(!e)return null;var p=PMID(e.doc);return{c:p?p.c+"-"+p.M:String(e.cat||"all").replace(":","-")+"-0",d:e.date}}
+var busy=0;
+async function flush(){if(busy||!on())return;var q=(ls("ec_mq")||[]).filter(function(x){return Date.now()-x.at<30*864e5});if(!q.length)return;busy=1;try{while(q.length){var x=q[0];if(x.uid==FB.uid()){try{await FB.fset("merit/"+x.x+"_"+x.uid,x)}catch(e){var st=e&&e.error&&e.error.status;if(st!="ALREADY_EXISTS"&&st!="INVALID_ARGUMENT"){if(st=="PERMISSION_DENIED"){var o=null;try{o=await FB.fget("merit/"+x.x+"_"+x.uid)}catch(z){}if(!o)break}else break}}}q.shift();ls("ec_mq",q);MC={}}}finally{busy=0}}
+var dn1=done;done=function(){var k=String(S.live||""),first=k&&!ls("ec_live_"+k),t0=S.t0,r=dn1.apply(this,arguments);
+ try{var h=(ls("ec_hist")||[])[0],c=first&&!ADMIN()&&/^[rw]/.test(k)&&on()?crs(k):null;if(c&&c.d==tdy()&&h&&h.k==k){var u=ls("ec_user")||{};ls("ec_mq",(ls("ec_mq")||[]).concat([{uid:FB.uid(),n:String(u.name||"পরীক্ষার্থী").slice(0,40),c:c.c,cm:c.c+"|"+c.d.slice(0,7),x:key(k),d:c.d,s:h.s,m:h.m,t:Math.max(1,Math.round((Date.now()-(t0||Date.now()))/1000)),at:Date.now()}]));flush();
+  var b=$("hm");if(b)b.insertAdjacentHTML("beforebegin",'<button style="width:100%;margin-top:14px" data-a="mrx" data-c="'+c.c+'" data-x="'+esc(k)+'">🏆 এই পরীক্ষার মেধাতালিকা</button>')}}catch(e){}return r};
+setInterval(flush,60000);setTimeout(flush,8000);
+var MC={};
+async function get(f,val){var i=f+val;if(MC[i]&&Date.now()-MC[i].at<60000)return MC[i].v;var o=await FB.fq("merit",f,val,f=="cm"?3000:1000);MC[i]={at:Date.now(),v:o};return o}
+function rk(L){L.sort(function(a,b){return b.s-a.s||a.t-b.t});return L}
+function tm(s){return bn(Math.floor(s/60))+" মি. "+bn(s%60)+" সে."}
+function list(L,fn){var me=FB.uid(),i=L.findIndex(function(x){return x.uid==me}),line=function(x,j){return'<div class="mrk'+(x.uid==me?" me":"")+'"><span class="n">'+(["🥇","🥈","🥉"][j]||bn(j+1))+'</span><span class="nm"><b>'+esc(x.n)+(x.uid==me?" (আপনি)":"")+'</b><br><small style="color:var(--mute)">'+fn(x)+'</small></span><b>'+bn(Math.round(x.s*100)/100)+(x.m?'<small>/'+bn(x.m)+'</small>':"")+'</b></div>'};
+ return(i>=0?'<div class="ban">আপনার অবস্থান <b>'+bn(i+1)+'</b> · মোট '+bn(L.length)+' জন</div>':'')+(L.length?'<div class="card" style="padding:6px">'+L.slice(0,100).map(line).join("")+(i>=100?line(L[i],i):"")+'</div>':none("এখনো কেউ এই পরীক্ষা দেননি।"))}
+function merit(o){var k=o.k,t=o.t,wk=k=="wk",c=k+"-"+t,g=function(){S.cur=g;shell(1);var E=wk?[]:exs(k,t).filter(function(e){return e.date<=tdy()}).reverse().slice(0,60).map(function(e){return[e.key,dfmt(e.date).split(",")[0]+" · "+e.title]});if(wk)for(var w=wkCur(),n=0;n<12;w--,n++)if(wkDay(w)<=tdy())E.push(["w"+w,"শুক্রবার, "+dfmt(wkDay(w)).split(",")[0]]);
+  if(!o.x&&E.length)o.x=E[0][0];var mo=tdy().slice(0,7);
+  A.innerHTML=(wk?wkBack():back(k,t))+'<h1>🏆 মেধাতালিকা</h1><p class="sub">'+esc(wk?"শুক্রবারের ফ্রি ফুল মডেল টেস্ট":tn(k,t))+'। পরীক্ষার দিন প্রথমবার দেওয়া নম্বরই ধরা হয়; সমান নম্বরে যার সময় কম, তিনি আগে।</p><div class="seg" style="margin-bottom:12px"><button class="'+(o.v?"":"on")+'" data-a="mrv" data-v="">পরীক্ষাভিত্তিক</button><button class="'+(o.v?"on":"")+'" data-a="mrv" data-v="1">এই মাসের সেরা</button></div>'+(o.v||!E.length?"":'<select id="mrs" aria-label="পরীক্ষা" style="margin-bottom:12px">'+E.map(function(x){return'<option value="'+esc(x[0])+'"'+(x[0]==o.x?" selected":"")+'>'+esc(x[1])+'</option>'}).join("")+'</select>')+'<div id="mrl"><p class="sub">⏳ তালিকা নামছে…</p></div>';
+  if($("mrs"))$("mrs").onchange=function(){o.x=this.value;g()};
+  var put=function(h){if(S.cur===g&&$("mrl"))$("mrl").innerHTML=h};
+  if(!on()){put(none("মেধাতালিকা দেখতে লগইন করুন।"));return}if(!o.v&&!o.x){put(none("এই কোর্সে এখনো কোনো পরীক্ষা হয়নি।"));return}
+  (o.v?get("cm",c+"|"+mo).then(function(L){var m={};L.forEach(function(x){var y=m[x.uid]=m[x.uid]||{uid:x.uid,n:x.n,s:0,t:0,q:0};y.s+=x.s;y.t+=x.t;y.q++;y.n=x.n});put(list(rk(Object.keys(m).map(function(i){return m[i]})),function(x){return bn(x.q)+"টি পরীক্ষা · মোট সময় "+tm(x.t)}))}):
+   get("x",key(o.x)).then(function(L){put(list(rk(L.slice()),function(x){return"সময় "+tm(x.t)}))})).catch(function(e){var s=e&&e.error&&e.error.status||(Array.isArray(e)&&e[0]&&e[0].error&&e[0].error.status);put(none(s=="PERMISSION_DENIED"?(ADMIN()?"⚠️ অ্যাডমিন: মেধাতালিকার অনুমতি Firebase-এ এখনো বসানো হয়নি।":"মেধাতালিকা শিগগিরই চালু হচ্ছে। আপনার নম্বর জমা থাকছে, চালু হলে তালিকায় যোগ হবে।"):"তালিকা আনা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।"))})};MO=o;g();window.scrollTo&&window.scrollTo(0,0)}
+var MO={};
+ACT.mrv=function(d){MO.v=d.v;if(S.cur)S.cur()};
+ACT.mr=function(d){merit({k:d.k,t:+d.t})};
+ACT.mrx=function(d){var i=d.c.lastIndexOf("-");merit({k:d.c.slice(0,i),t:+d.c.slice(i+1),x:d.x})};
+var wm=ACT.wkm;ACT.wkm=function(){wm();try{var p=A.querySelectorAll("p.sub");p=p[p.length-1];if(p)p.outerHTML='<button class="primary" data-a="mr" data-k="wk" data-t="0">🏆 সবার মেধাতালিকা দেখুন</button>'}catch(e){}};
 })();
 </script>
 </body>
