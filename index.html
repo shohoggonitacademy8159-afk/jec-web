@@ -238,7 +238,7 @@ async function init(){
   try{DB.doc("cfg/main").onSnapshot(function(s){SH.cfg=s.data()||{}},function(){})}catch(e){}}
 
  if(!DB&&window.SNAP){for(var k in SNAP)SH[k]=SNAP[k];if(!ls("ec_user")&&!window.FBCFG0){}
-var APP_VER=window.APP_VER=66;
+var APP_VER=window.APP_VER=67;
 try{fetch("https://raw.githubusercontent.com/shohoggonitacademy8159-afk/jec-data/main/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!(+j.v>APP_VER)||!j.url)return;if(ls("ec_updskip")==j.v)return;var d=document.createElement("div");d.style.cssText="position:fixed;left:10px;right:10px;bottom:70px;z-index:99999;background:#1565d8;color:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 4px 16px rgba(0,0,0,.3);font-size:15px";d.innerHTML='<b>নতুন আপডেট এসেছে!</b><br><span style="font-size:13px">'+((function(){try{return ADMIN()&&j.note?"🛠️ "+esc(j.note):0}catch(e){return 0}})()||"অ্যাপের নতুন সংস্করণ এসেছে। আপডেট করে নিন।")+'</span><div style="margin-top:8px;display:flex;gap:8px"><a href="'+j.url+'" target="_blank" style="background:#fff;color:#1565d8;padding:8px 14px;border-radius:10px;font-weight:700;text-decoration:none">আপডেট করুন</a><button id="updx" style="background:transparent;color:#fff;border:1px solid #fff;border-radius:10px;padding:8px 14px">পরে</button></div>';document.body.appendChild(d);document.getElementById("updx").onclick=function(){ls("ec_updskip",j.v);d.remove()}}).catch(function(){})}catch(e){}
 window.GENR=function(R){try{
 var cats=CT.map(function(c){return c[0]}),t0=new Date(Date.now()+216e5),mn=chaps("math").map(function(c){return c[0]}),bl=chaps("bl").map(function(c){return c[0]}),g1=chaps("gkbd").map(function(c){return c[0]}),g2=chaps("gkint").map(function(c){return c[0]}),en=chaps("eng").map(function(c){return c[0]});
@@ -326,7 +326,7 @@ ACT.bq=async function(){var c=chn(),r=parseBulk($("bq").value),ok=0;if(!c||!r.r.
  for(var i=0;i<r.r.length;i++)if(await save({s:v("as"),ch:c,q:r.r[i],by:(ls("ec_user")||{}).name||"",at:Date.now()}))ok++;
  S.msg='<span style="color:var(--ok)">'+bn(ok)+'টি প্রশ্ন সেভ হয়েছে।'+(r.bad?" ভুল ফরম্যাটের লাইন বাদ: "+bn(r.bad):"")+'</span>';setTimeout(add,500)};
 A.onclick=function(e){var b=e.target.closest("[data-a]");if(b&&ACT[b.dataset.a])ACT[b.dataset.a](b.dataset)};
-$("nv").innerHTML="";[["হোম",home],["রুটিন",routine],["নোটিশ",notices],["সিলেবাস",syl],["পিডিএফ",lib],["প্রশ্ন যোগ",add]].forEach(function(x){var b=document.createElement("button");b.textContent=x[0];b.onclick=function(){go(x[1])};$("nv").appendChild(b)});
+$("nv").innerHTML="";/* v67: পাতাগুলো চাপার মুহূর্তে খোঁজা হয়, নইলে পুরোনো হোম খুলত */[["হোম",function(){home()}],["রুটিন",function(){routine()}],["নোটিশ",function(){notices()}],["সিলেবাস",function(){syl()}],["পিডিএফ",function(){lib()}],["প্রশ্ন যোগ",function(){add()}]].forEach(function(x){var b=document.createElement("button");b.textContent=x[0];b.onclick=function(){go(x[1])};$("nv").appendChild(b)});
 var MO=["bl","eng","math","bs","gkbd","gkint","sci","men","it"];
 function mix(){S.cur=mix;shell(1);var h='<h1>মিশ্র পরীক্ষা</h1><p class="sub">বাংলা, ইংরেজি, গণিতসহ যেকোনো বিষয়ের পছন্দমতো টপিক বেছে একটি মিশ্র পরীক্ষা বানান।</p>';
  MO.forEach(function(k){h+='<div class="card"><div class="top" style="margin:0 0 6px"><b style="color:var(--ink)">'+F[k].n+'</b><button class="link" data-a="ma" data-k="'+k+'">সব বাছুন</button></div>'+chaps(k).map(function(c,i){return'<label style="display:flex;gap:10px;align-items:center;font-weight:400;margin:6px 0"><input type="checkbox" class="mc" data-k="'+k+'" data-i="'+i+'" style="width:20px;height:20px">'+esc(c[0])+' ('+bn(c[1].length)+')</label>'}).join("")+'</div>'});
@@ -2385,6 +2385,8 @@ function rid(){var a="abcdefghijklmnopqrstuvwxyz0123456789",s="";for(var i=0;i<2
 function cache(k,v){try{ls("ec_fsc_"+k,v)}catch(e){}}
 COLS.forEach(function(c){var v=null;try{v=ls("ec_fsc_"+c)}catch(e){}FSD[c]=v||[];ST[c]=0});
 CFS.forEach(function(k){var v=null;try{v=ls("ec_fsc_cfg_"+k)}catch(e){}CFO[k]=v||null;CST[k]=0});
+/* v67: ফোনের জায়গা ভরা থাকায় আগেরবার সেটিং জমা না হলে সংস্করণ-চিহ্ন মুছে আবার নামানো হয় (নইলে কোর্সের কার্ড হারিয়ে যেত) */
+try{var lv0=ls("ec_fsv");if(lv0){COLS.forEach(function(c){if(lv0[c]&&localStorage.getItem("ec_fsc_"+c)===null)delete lv0[c]});CFS.forEach(function(k){if(lv0["cfg_"+k]&&localStorage.getItem("ec_fsc_cfg_"+k)===null)delete lv0["cfg_"+k]});ls("ec_fsv",lv0)}}catch(e){}
 function mg(c,raw,fs){raw=raw||[];var dels={},ov={},mc={},seen={},out=[];
  fs.forEach(function(d){if(d._del)dels[d.id]=1;else{ov[d.id]=d;if(c=="routines"&&d.month)mc[d.month+"|"+d.cat]=1}});
  raw.forEach(function(x){if(dels[x.id])return;if(c=="routines"&&mc[x.month+"|"+x.cat]&&!(x.id in ov))return;seen[x.id]=1;out.push(x.id in ov?ov[x.id]:x)});
@@ -2423,7 +2425,12 @@ function docRef(c,id){return{id:id,
  get:async function(){var x=(SH[c]||[]).filter(function(y){return y.id==id})[0];return{exists:!!x,data:function(){return x||{}}}},
  onSnapshot:function(cb){try{var x=(SH[c]||[]).filter(function(y){return y.id==id})[0];cb({exists:!!x,data:function(){return x||{}}})}catch(e){}return function(){}}}}
 function cfgRef(n){var sk=n=="main"?"cfg":n=="am"?"am":"free";return{
- set:async function(d){if(CFS.indexOf(n)<0)return;await F.fset("cfg/"+n,{j:JSON.stringify(d)});CFO[n]=JSON.parse(JSON.stringify(d));cache("cfg_"+n,CFO[n]);await bump("cfg_"+n);refresh()},
+ set:async function(d){if(CFS.indexOf(n)<0)return;
+  /* v67: পুরোনো কপি দিয়ে অন্য সেটিং যেন মুছে না যায়: সার্ভারের সর্বশেষটি এনে শুধু বদলানো অংশ বসানো হয় */
+  var b=SH[sk]||{},cu=await F.fget("cfg/"+n),x;cu=cu?jparse(cu):{};d=JSON.parse(JSON.stringify(d||{}));
+  for(x in d)if(JSON.stringify(d[x])!==JSON.stringify(b[x]))cu[x]=d[x];for(x in b)if(!(x in d))delete cu[x];d=cu;
+  await F.fset("cfg/"+n,{j:JSON.stringify(d)});CFO[n]=JSON.parse(JSON.stringify(d));cache("cfg_"+n,CFO[n]);await bump("cfg_"+n);refresh()},
+ update:function(d){return this.set(Object.assign({},SH[sk]||{},d))},
  get:async function(){var x=SH[sk]||{};return{exists:true,data:function(){return x}}},
  onSnapshot:function(cb){try{var x=SH[sk]||{};cb({exists:true,data:function(){return x}})}catch(e){}return function(){}}}}
 var DBS={collection:function(c){return{doc:function(id){return docRef(c,id)},
@@ -3606,6 +3613,48 @@ var d0=done;done=function(){var k=String(S.live||""),L=!!k&&qLock(k),n=S.qs?S.qs
  try{var dl=/^d\d{4}-/.test(k),pk=ADMIN()||pkAccess();
  A.innerHTML='<h1>✅ আপনার পরীক্ষা জমা হয়েছে</h1><div class="card" id="hsub"><p style="margin:0 0 10px"><b>'+esc(S.l)+'</b></p><div class="row"><div class="stat">'+bn(n)+'<br>মোট প্রশ্ন</div><div class="stat">'+bn(an)+'<br>উত্তর দিয়েছেন</div><div class="stat">'+bn(n-an)+'<br>বাদ</div></div></div><div class="card" style="border-left:5px solid var(--blue)"><h2>🕛 ফলাফল রাত ১২টার পর</h2><p style="margin:0">আপনার নম্বর, সঠিক উত্তর, ব্যাখ্যা'+(dl?'':' ও মেধাতালিকা')+' আজ রাত ১২টার পর থেকে যেকোনো সময় দেখতে পারবেন। '+(dl?'হোম থেকে <b>ডেইলি ফ্রি পরীক্ষা</b> খুলুন, নিচে <b>আমার ফলাফল</b> পাবেন।':'কোর্সের পাতায় গিয়ে <b>ফলাফল</b> চাপুন।')+'</p></div>'+(dl&&!pk?'<div class="card"><p style="margin:0 0 6px">প্রতিদিন রুটিন ধরে পরীক্ষা দিতে প্যাকেজ নিন।</p><button class="primary" style="margin:0" data-a="pkg">প্যাকেজ দেখুন</button></div>':'')+'<button class="primary" id="hm">হোমে যান</button>';
  $("hm").onclick=home;window.scrollTo&&window.scrollTo(0,0)}catch(e){}return r};
+})();
+/* nb113 (v67): APK ছাড়া হালনাগাদ। নতুন সংস্করণ আগে শুধু অ্যাডমিনের ফোনে (ota/latest.json), অ্যাডমিন ছাড়লে cfg/main.ota = {v,u,h,s,n,at,p:আগেরটি,b:[বাতিল সংস্করণ]} দেখে সবার ফোনে নিজে নামে ও পরেরবার অ্যাপ খুললে চালু হয় */
+(function(){
+var R="https://raw.githubusercontent.com/shohoggonitacademy8159-afk/jec-data/",N=window.JecUpd,cb=null,FD=null,bz=0,hid=0;
+function inf(){try{return N&&N.otaInfo?JSON.parse(N.otaInfo()):null}catch(e){return null}}
+function cf(){return(SH.cfg||{}).ota||null}
+function bad(c,v){return!!c&&(c.b||[]).indexOf(v)>=0}
+/* পাতা ঠিকমতো খুলেছে জানানো; না জানালে অ্যাপ আগের সংস্করণে ফেরে */
+setTimeout(function ok(){try{if(N&&N.otaOk&&typeof home=="function"&&S&&A&&A.children.length)N.otaOk(APP_VER);else if(N&&N.otaOk)setTimeout(ok,2000)}catch(e){}},2500);
+window.otaR=function(v,r){bz=0;var f=cb;cb=null;if(f)f(v,r)};
+function get(o,f){if(bz)return;bz=1;cb=f||null;try{N.ota(+o.v,String(o.u),String(o.h),String(o.s))}catch(e){bz=0;if(f)f(o.v,"err")}}
+function idle(){return!S.inExam&&(!document.activeElement||!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))}
+/* ব্যবহারকারী: অনুমোদিত সংস্করণ চুপচাপ নামে; পরীক্ষার মাঝে কখনো বদলায় না */
+function sync(){var i=inf(),c=cf();if(!i||!i.api||!c)return;
+ if(i.act&&i.act===APP_VER&&bad(c,APP_VER)){if(idle())N.otaDrop(APP_VER);return}
+ if(i.pend&&bad(c,i.pend)&&!ADMIN()){if(idle())N.otaDrop(i.pend);return}
+ if(!(+c.v>APP_VER)||bad(c,+c.v)||i.pend==c.v||i.bad==c.v||(+c.n||0)>i.base)return;
+ get(c)}
+document.addEventListener("visibilitychange",function(){if(document.hidden){hid=Date.now();return}var i=inf();if(i&&i.pend&&hid&&Date.now()-hid>10*6e4&&idle()&&S.cur===home)N.otaApply();else setTimeout(sync,4000)});
+setTimeout(sync,9000);setInterval(sync,15*6e4);
+/* অ্যাডমিন */
+async function feed(){try{var j=await fetch(R+"ota/latest.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()});if(j&&j.v){FD=j;return j}}catch(e){}return FD}
+function rel(){var c=cf();return c?+c.v:0}
+function card(){var i=inf(),c=cf(),r=rel(),f=FD,no=ls("ec_otno")||0,st="",b="",tst=APP_VER>r&&i&&i.act===APP_VER;
+ st='<p style="margin:0 0 6px">আপনার ফোনে চলছে: <b>'+bn(APP_VER)+'</b>'+(tst?' <span class="chip warn">🧪 শুধু আপনার ফোনে</span>':'')+'<br>সবার জন্য ছাড়া আছে: <b>'+(r?bn(r):"APK-র ভেতরেরটি")+'</b></p>';
+ if(!i)st+='<p class="sub" style="margin:0">এই ব্যবস্থা শুধু ফোনের অ্যাপে (সংস্করণ ৬৭ বা পরের) কাজ করে।</p>';
+ else if(tst){if(f&&+f.v==APP_VER){st+='<div class="ban" style="text-align:left;margin:8px 0"><b>নতুন যা আছে:</b><br><span style="white-space:pre-wrap">'+esc(f.note||"")+'</span></div>';b='<button class="primary" data-a="otg">✅ সবার জন্য ছাড়ুন</button><button data-a="otc" style="width:100%;margin-top:8px">❌ বাতিল, আগেরটিতে ফিরুন</button>'}else st+='<p class="sub" style="margin:0">বিবরণ নামছে…</p>'}
+ else if(f&&+f.v>APP_VER&&(+f.n||0)>i.base)st+='<p class="sub" style="margin:0">সংস্করণ '+bn(f.v)+' চালাতে আগে নতুন APK লাগবে।</p>';
+ else if(f&&+f.v>APP_VER){st+='<div class="ban" style="text-align:left;margin:8px 0"><b>🆕 সংস্করণ '+bn(f.v)+' দেখার জন্য তৈরি</b>'+(no==f.v?" (আগে বাতিল করেছেন)":"")+'<br><span style="white-space:pre-wrap">'+esc(f.note||"")+'</span></div>';b='<button class="'+(no==f.v?"":"primary")+'" style="width:100%" data-a="ott">👁 আগে আমার ফোনে দেখুন</button>'}
+ else st+='<p class="sub" style="margin:0">দেখার মতো নতুন কিছু নেই।</p>';
+ if(i&&!tst&&r&&c&&r===APP_VER&&i.act===APP_VER)b+='<button data-a="otb" style="width:100%;margin-top:8px">🔙 সবার ফোন থেকে এটি ফিরিয়ে নিন</button>';
+ return'<div class="card" id="otk" style="border-color:'+(b&&!/^<button data-a="otb"/.test(b)?"#e8590c":"var(--line)")+'"><h2>🔄 অ্যাপের নতুন সংস্করণ</h2>'+st+b+'</div>'}
+function draw(){var o=$("otk");if(o)o.outerHTML=card()}
+var a0=adm;adm=function(){a0();try{if(!ADMIN()||$("otk"))return;var h=A.querySelector("h1");if(h)h.insertAdjacentHTML("afterend",card());feed().then(draw)}catch(e){}};ACT.am=adm;
+ACT.ott=function(){var f=FD;if(!ADMIN()||!f||!inf())return;toast("নামছে…");ls("ec_otno",0);get(f,function(v,r){if(r){alert("নামানো যায়নি ["+r+"]। একটু পরে আবার চেষ্টা করুন।");return}toast("চালু হচ্ছে…");setTimeout(function(){N.otaApply()},700)})};
+ACT.otc=function(){if(!ADMIN())return;ask("এই সংস্করণ বাদ দিয়ে আগেরটিতে ফিরবেন? শুধু আপনার ফোনে বদলাবে।",function(){ls("ec_otno",APP_VER);N.otaDrop(APP_VER)})};
+async function put1(o){await DB.doc("cfg/main").set(Object.assign({},SH.cfg||{},{ota:o}))}
+ACT.otg=function(){var f=FD,c=cf();if(!ADMIN()||!DB||!f||+f.v!==APP_VER)return;ask("সংস্করণ "+bn(APP_VER)+" সবার জন্য ছাড়বেন? সবার ফোনে নিজে থেকে চালু হবে।",async function(){try{await put1({v:+f.v,u:f.u,h:f.h,s:f.s,n:+f.n||0,at:Date.now(),p:c?{v:c.v,u:c.u,h:c.h,s:c.s,n:c.n||0}:null,b:((c&&c.b)||[]).filter(function(x){return x!=f.v})});toast("সবার জন্য ছাড়া হয়েছে।");adm()}catch(e){alert("ছাড়া যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।")}})};
+ACT.otb=function(){var c=cf();if(!ADMIN()||!DB||!c)return;ask("সংস্করণ "+bn(c.v)+" সবার ফোন থেকে ফিরিয়ে নেবেন? সবাই আগের সংস্করণে ফিরবেন।",async function(){var p=c.p||{v:0},b=(c.b||[]).concat([+c.v]).slice(-20);try{ls("ec_otno",+c.v);await put1(Object.assign({},p,{at:Date.now(),b:b}));toast("ফিরিয়ে নেওয়া হয়েছে।");setTimeout(sync,1500)}catch(e){alert("করা যায়নি।")}})};
+/* অ্যাডমিনের হোমে ছোট বার্তা */
+var h0=home;home=function(){var r=h0.apply(this,arguments);try{if(ADMIN()&&inf()){var put=function(){if(S.cur!==home||!A||$("oth")||!FD)return;var t=APP_VER>rel()&&inf().act===APP_VER,n=+FD.v>APP_VER&&(ls("ec_otno")||0)!=FD.v;if(!t&&!n)return;var x=A.querySelector('[data-a="dfp"]')||A.querySelector(".g3");if(x)x.insertAdjacentHTML("beforebegin",'<button id="oth" class="ban" style="width:100%;margin:0 0 12px" data-a="am">'+(t?"🧪 পরীক্ষামূলক সংস্করণ "+bn(APP_VER)+" চলছে। দেখে ছাড়ুন বা বাতিল করুন ›":"🆕 সংস্করণ "+bn(FD.v)+" আপনার দেখার জন্য তৈরি ›")+'</button>')};put();if(!FD)feed().then(put)}}catch(e){}return r};
+window.OTAT={sync:sync,card:card,feed:feed};
 })();
 </script>
 </body>
